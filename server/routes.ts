@@ -606,6 +606,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.redirect(301, "https://accounts.americanseekersacademy.com/login");
   });
 
+  app.get("/greece", (_req: Request, res: Response) => {
+    res.redirect(301, "/");
+  });
+
   // Defense-in-depth: discourage search engine indexing of admin surfaces
   app.use((req, res, next) => {
     if (req.path.startsWith("/admin") || req.path.startsWith("/blog/admin")) {
@@ -942,7 +946,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         "/sms-policy",
       ];
       const programSlugs = ["macaronis", "yankee-doodle", "tycoons", "seekers", "pioneers-patriots", "pioneers", "patriots"];
-      const locationSlugs = ["brighton", "greece", "victor"];
+      const locationSlugs = ["brighton", "victor"];
 
       const urls = [
         ...staticPages.map((p) => `${baseUrl}${p}`),

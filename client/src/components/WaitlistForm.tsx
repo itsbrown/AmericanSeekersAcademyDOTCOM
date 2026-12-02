@@ -153,7 +153,6 @@ export default function WaitlistForm({ defaultLocation, compact = false }: Waitl
                   </FormControl>
                   <SelectContent>
                     <SelectItem value="brighton">Brighton</SelectItem>
-                    <SelectItem value="greece">Greece</SelectItem>
                     <SelectItem value="victor">Victor (Coming Soon)</SelectItem>
                   </SelectContent>
                 </Select>

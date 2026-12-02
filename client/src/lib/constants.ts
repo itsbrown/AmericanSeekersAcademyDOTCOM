@@ -89,7 +89,7 @@ export const programs: Program[] = [
     ],
     ihipHours: "180-450 hours/year",
     imageUrl: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
-    longDescription: "A meaningful, human connection with a teacher is an invaluable benefit to a child. We believe mentors are a necessary attribute of the traditional school model that homeschoolers can greatly benefit from. The Yankee Doodle class (ages 4–5, PreK–K) builds foundational skills through a classical education model, emphasizing literacy, counting, and responsibility. Hands-on, kinesthetic activities engage young learners, fostering a love for learning and civic virtue. The program supports homeschooling families by providing a structured yet flexible curriculum. Using Literacy Essentials, Primary Phonics, Dimensions Math, and resources like Tuttle Twins and Our America (Abeka), students master short vowel sounds, decode CVC words, count to 10, perform basic addition, and understand American symbols and figures.",
+    longDescription: "A meaningful, human connection with a teacher is an invaluable benefit to a child. We believe mentors are a necessary attribute of the traditional school model that homeschoolers can greatly benefit from. The Yankee Doodle class (ages 4–5, PreK–K) builds foundational skills through a classical education model, emphasizing literacy, counting, and responsibility. Hands-on, kinesthetic activities engage young learners, fostering a love for learning and civic virtue. The program supports homeschooling families by providing a structured yet flexible curriculum. Using Literacy Essentials, Primary Phonics, Dimensions Math, and resources like Tuttle Twins and Our America, students master short vowel sounds, decode CVC words, count to 10, perform basic addition, and understand American symbols and figures.",
     pricing: { halfDay: 1050, fullDay: 1500 }
   },
   {
@@ -338,11 +338,6 @@ export const locations = [
     name: "Brighton Campus",
     address: "250 Edgewood Ave, Rochester, NY 14618",
     hours: "Monday, Wednesday, Friday 9am-3pm"
-  },
-  {
-    name: "Greece Campus",
-    address: "",
-    hours: "Monday, Wednesday, Friday 9am-3pm"
   }
 ];
 
@@ -377,20 +372,6 @@ export const locationPages: Record<string, LocationPageData> = {
     localHighlights: [
       "Conveniently located for families in Brighton, Pittsford, and Irondequoit",
       "Strong community of local homeschool families",
-    ],
-  },
-  greece: {
-    slug: "greece",
-    city: "Greece",
-    fullName: "Greece Campus",
-    metaTitle: "Classical Education in Greece NY | American Seekers Academy",
-    metaDescription: "American Seekers Academy brings classical education to homeschool families in Greece, NY. Part-time in-person programs emphasizing wisdom, virtue, and liberty.",
-    heroSubtitle: "Classical education for homeschool families in Greece and the greater Rochester area.",
-    intro: "Our Greece campus serves families across Greece, Spencerport, and nearby towns with the same high-quality classical instruction and supportive community.",
-    schedule: "Monday, Wednesday, Friday | 9:00 AM – 3:00 PM",
-    localHighlights: [
-      "Serving families in Greece, Spencerport, and Hilton",
-      "Easy access from the west side of Rochester",
     ],
   },
   // Future locations (placeholders - content to be expanded)

@@ -65,7 +65,6 @@ const Header = () => {
 
   const locationLinks = [
     { href: "/brighton", label: "Brighton" },
-    { href: "/greece", label: "Greece" },
     { href: "/victor", label: "Victor (Coming Soon)" },
     { href: "#locations", label: "All Campuses" },
   ];
