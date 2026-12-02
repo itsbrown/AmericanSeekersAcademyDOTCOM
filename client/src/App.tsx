@@ -1,4 +1,4 @@
-import { Route, Switch } from "wouter";
+import { Redirect, Route, Switch } from "wouter";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
@@ -31,7 +31,9 @@ function Router() {
       <Route path="/terms-of-use" component={TermsOfUse} />
       <Route path="/employment" component={Employment} />
       <Route path="/brighton" component={() => <LocationHub citySlug="brighton" />} />
-      <Route path="/greece" component={() => <LocationHub citySlug="greece" />} />
+      <Route path="/greece">
+        <Redirect to="/" replace />
+      </Route>
       <Route path="/victor" component={() => <LocationHub citySlug="victor" />} />
       <Route component={NotFound} />
     </Switch>

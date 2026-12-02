@@ -21,12 +21,12 @@ const ABOUT = "American Seekers Academy is a classical homeschool co-op dedicate
 
 const positions: Position[] = [
   {
-    title: "Yankee Doodles Mentor (Ages 4–5, PreK-K) — Brighton, needed ASAP",
+    title: "Yankee Doodle Mentor (Ages 4–5, PreK-K) — Brighton, needed ASAP",
     locations: "Brighton",
     schedule: MWF,
     compensation: PAY,
     about: ABOUT,
-    opportunity: "We need a Yankee Doodles mentor ASAP for ages 4–5 (PreK-K) at our Brighton campus. This role builds foundational skills through a classical education approach, play, and character formation.",
+    opportunity: "We need a Yankee Doodle mentor ASAP for ages 4–5 (PreK-K) at our Brighton campus. This role builds foundational skills through a classical education approach, play, and character formation.",
     whatYoullDo: [
       "Lead engaging, age-appropriate lessons and activities for PreK-K students",
       "Foster a warm classroom culture of curiosity, respect, and wonder",
@@ -41,11 +41,11 @@ const positions: Position[] = [
       "Education, homeschooling, or mentoring experience is a plus, not required",
       "New York State teaching certification is not required"
     ],
-    whyJoin: "You will join a mission-driven team at Brighton this fall. This role is needed ASAP.",
+    whyJoin: "You will join a mission-driven team at Brighton. This role is needed ASAP.",
     howToApply: APPLY
   },
   {
-    title: "Upper Elementary Mentor (Grades 3–5)",
+    title: "Seekers Mentor (Grades 3–4)",
     locations: "Brighton",
     schedule: MWF,
     compensation: PAY,
@@ -59,7 +59,7 @@ const positions: Position[] = [
       "Help students develop strong habits of attention, memory, and clear expression"
     ],
     whoWereLookingFor: [
-      "A warm, relational mentor who loves working with children ages 8–11",
+      "A warm, relational mentor who loves working with children in grades 3–4",
       "Someone who resonates with classical education and the principles of liberty and self-reliance",
       "Strong classroom presence and the ability to manage a group with both kindness and clarity",
       "Excellent communication skills and a collaborative spirit",
@@ -69,51 +69,27 @@ const positions: Position[] = [
     howToApply: APPLY
   },
   {
-    title: "Middle School Mentor (Grades 6–8)",
+    title: "Pioneers & Patriots Mentor (Grades 5–12)",
     locations: "Brighton",
     schedule: MWF,
     compensation: PAY,
-    about: "American Seekers Academy partners with homeschool families to provide classical, in-person instruction that forms students in wisdom, virtue, and a love of liberty.",
-    opportunity: "We are looking for a thoughtful and engaging Middle School Mentor who can inspire students navigating the important years of early adolescence with both academic excellence and character formation.",
+    about: "American Seekers Academy is a classical homeschool co-op. Grades 5–12 meet together as one Pioneers & Patriots class.",
+    opportunity: "Grades 5–12 meet together as one class. We are seeking a mentor who can challenge these students through discussion, writing, and steady guidance.",
     whatYoullDo: [
-      "Teach literature, history, science, and logic with clarity and depth",
-      "Guide students in developing strong reasoning, writing, and discussion skills",
+      "Lead classes for grades 5–12 in literature, history, science, government, or related subjects",
+      "Guide students in reasoning, writing, and discussion",
       "Cultivate a classroom culture rooted in respect, responsibility, and self-governance",
       "Connect ideas of American heritage, liberty, and personal responsibility to students’ learning",
       "Support students as they grow in independence and intellectual confidence"
     ],
     whoWereLookingFor: [
-      "A mentor who enjoys working with students ages 11–14 and understands their unique developmental stage",
+      "A mentor who enjoys working with students in grades 5–12",
       "Someone aligned with classical education and the formation of virtuous, liberty-minded young people",
       "Strong ability to lead meaningful discussions and foster critical thinking",
       "Warm, firm, and relationally wise classroom presence",
       "Experience in education, mentoring, or homeschooling is a plus"
     ],
-    whyJoin: "Join a mission-driven team that believes education should form the heart as well as the mind. You’ll have the opportunity to make a lasting impact during a pivotal stage in students’ lives.",
-    howToApply: APPLY
-  },
-  {
-    title: "High School Mentor (Grades 9–12)",
-    locations: "Brighton",
-    schedule: MWF,
-    compensation: PAY,
-    about: "American Seekers Academy is a classical homeschool co-op committed to forming students who are wise, virtuous, and grounded in the principles of liberty.",
-    opportunity: "We are seeking a High School Mentor who can challenge and inspire older students through rich discussion, rigorous thinking, and meaningful mentorship.",
-    whatYoullDo: [
-      "Lead high school-level classes in literature, history, government, philosophy, or related subjects",
-      "Facilitate deep, Socratic-style discussions that develop wisdom and discernment",
-      "Mentor students in developing strong writing, reasoning, and leadership skills",
-      "Integrate themes of liberty, self-governance, and American heritage into the curriculum",
-      "Serve as a steady, trusted adult presence during these formative high school years"
-    ],
-    whoWereLookingFor: [
-      "A mentor who is passionate about working with high school students and helping them think deeply",
-      "Strong alignment with classical education and the principles of liberty and personal responsibility",
-      "Excellent discussion facilitation and writing/analytical skills",
-      "Mature, wise, and relationally strong presence",
-      "Background in education, mentoring, or a related field is highly valued"
-    ],
-    whyJoin: "This is an opportunity to pour into students during one of the most important seasons of their lives — helping shape not just what they know, but who they become.",
+    whyJoin: "Join a mission-driven team and mentor students in the combined grades 5–12 class.",
     howToApply: APPLY
   },
   {
@@ -165,12 +141,12 @@ const positions: Position[] = [
     howToApply: APPLY
   },
   {
-    title: "Yankee Doodles Mentor (Ages 4–5, PreK-K) — Victor, Winter 2027",
+    title: "Yankee Doodle Mentor (Ages 4–5, PreK-K) — Victor, Winter 2027",
     locations: "Victor (looking to open Winter 2027)",
     schedule: MWF,
     compensation: PAY,
     about: ABOUT,
-    opportunity: "We are looking to open Victor in Winter 2027 and need a Yankee Doodles mentor for ages 4–5 (PreK-K). Victor is not open yet.",
+    opportunity: "We are looking to open Victor in Winter 2027 and need a Yankee Doodle mentor for ages 4–5 (PreK-K). Victor is not open yet.",
     whatYoullDo: [
       "Lead engaging, age-appropriate lessons and activities for PreK-K students",
       "Foster a warm classroom culture of curiosity, respect, and wonder",

@@ -1,4 +1,5 @@
 import { CalendarDays } from "lucide-react";
+import { PORTAL_URL } from "@/lib/constants";
 
 const sessions = [
   { season: "Spring 2026", dates: "April 6 – June 12", icon: "🌷" },
@@ -41,13 +42,14 @@ const SessionCalendar = () => {
         </div>
 
         <div className="text-center mt-10">
+          <p className="text-white/80 mb-4">Winter 2027 registration is open to everyone with a parent account.</p>
           <a
-            href="https://accounts.americanseekersacademy.com/register/2OSQEAY3"
+            href={PORTAL_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block bg-[#c4a052] hover:bg-[#b3903f] text-white px-8 py-3 text-sm font-semibold tracking-wide uppercase rounded transition-colors duration-200"
           >
-            Register Now
+            Sign in or create an account
           </a>
         </div>
       </div>

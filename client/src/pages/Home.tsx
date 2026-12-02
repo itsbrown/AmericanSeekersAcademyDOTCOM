@@ -1,4 +1,5 @@
 import Hero from "@/components/home/Hero";
+import RegistrationBanner from "@/components/home/RegistrationBanner";
 import ChecklistSection from "@/components/home/ChecklistSection";
 import VideoSection from "@/components/home/VideoSection";
 import Philosophy from "@/components/home/Philosophy";
@@ -51,6 +52,7 @@ const Home = () => {
         url="https://americanseekersacademy.com"
       />
       <Hero />
+      <RegistrationBanner />
       <Announcements />
       <ChecklistSection />
       <VideoSection />

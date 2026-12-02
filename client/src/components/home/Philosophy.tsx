@@ -31,7 +31,7 @@ const Philosophy = () => {
           </h2>
           <div className="section-divider mb-6"></div>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            American Seekers Academy uses inspiration from the Classical model of education, offering a time-tested and complete schooling experience that complements your homeschooling journey.
+            American Seekers Academy uses inspiration from the Classical model of education, offering a time-tested classical education that complements your homeschooling journey.
           </p>
         </div>
         

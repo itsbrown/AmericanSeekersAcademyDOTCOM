@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { locationPages, type LocationPageData } from "@/lib/constants";
+import { ANNUAL_MEMBERSHIP, locationPages, PORTAL_URL, type LocationPageData } from "@/lib/constants";
 import { MapPin, Clock, Users } from "lucide-react";
 import WaitlistForm from "./WaitlistForm";
 
@@ -118,6 +118,29 @@ export default function LocationHub({ citySlug }: LocationHubProps) {
           </div>
         ) : (
           <>
+            {citySlug === "brighton" && (
+              <div className="bg-navy text-white rounded-xl p-8 md:p-10 text-center mb-12">
+                <p className="text-gold font-semibold uppercase tracking-widest text-sm mb-3">Registration open</p>
+                <h2 className="font-serif text-3xl font-bold mb-3">Winter 2027 registration is open</h2>
+                <p className="text-white/85 mb-4 max-w-2xl mx-auto">
+                  January 4 – March 12, 2027 · Monday, Wednesday, and Friday at 250 Edgewood Ave.
+                  Open to everyone with a parent account.
+                </p>
+                <p className="text-white/80 text-sm mb-6">
+                  Half day (9:00 AM – noon) $1,050 · Full day (9:00 AM – 3:00 PM) $1,500 · Annual membership ${ANNUAL_MEMBERSHIP}, paid at checkout with tuition.
+                </p>
+                <a
+                  href={PORTAL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-accent inline-flex items-center justify-center"
+                  data-testid="brighton-winter-registration"
+                >
+                  Sign in or create an account
+                </a>
+              </div>
+            )}
+
             {/* Programs Teaser */}
             <div className="text-center mb-12">
               <h2 className="font-serif text-2xl font-bold text-[#1e3a5f] mb-4">

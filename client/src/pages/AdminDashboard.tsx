@@ -656,7 +656,7 @@ function AuthenticatedDashboard({ onLogout }: { onLogout: () => void }) {
                 <div className="flex items-center justify-between">
                   <CardTitle className="font-serif text-xl text-[#1e3a5f] flex items-center gap-2">
                     <ClipboardList className="w-5 h-5" />
-                    Fall 2026 Registration Waitlist
+                    Registration waitlist
                   </CardTitle>
                   <a
                     href={`/api/admin/registration-waitlist/export.csv?token=${localStorage.getItem("admin_token")}`}
