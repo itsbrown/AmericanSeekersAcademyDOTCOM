@@ -9,6 +9,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { CheckCircle2 } from "lucide-react";
+import { programInterestOptions } from "@/lib/constants";
 
 const waitlistSchema = z.object({
   name: z.string().min(2, "Please enter your name"),
@@ -19,15 +20,6 @@ const waitlistSchema = z.object({
 });
 
 type WaitlistFormData = z.infer<typeof waitlistSchema>;
-
-const PROGRAMS = [
-  { value: "macaronis", label: "Macaronis (Ages 6 months – 3 years)" },
-  { value: "yankee-doodle", label: "Yankee Doodles (Ages 4–5, PreK–K)" },
-  { value: "tycoons", label: "Tycoons (Grades 1–2)" },
-  { value: "seekers", label: "Seekers (Grades 3–5)" },
-  { value: "pioneers", label: "Pioneers (Grades 6–8)" },
-  { value: "patriots", label: "Patriots (Grades 9–12)" },
-];
 
 interface WaitlistFormProps {
   defaultLocation?: string;
@@ -129,7 +121,7 @@ export default function WaitlistForm({ defaultLocation, compact = false }: Waitl
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    {PROGRAMS.map((p) => (
+                              {programInterestOptions.map((p) => (
                       <SelectItem key={p.value} value={p.value}>
                         {p.label}
                       </SelectItem>

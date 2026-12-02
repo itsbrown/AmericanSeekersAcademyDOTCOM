@@ -42,13 +42,14 @@ American Seekers Academy is a full-stack web application for a classical educati
 - Our Hybrid Homeschooling model combines the best aspects of traditional and Classical, in person instruction with the ideal part-time schedule for modern homeschool families
 - By decentralizing education, the power goes back to the parents
 
-### Programs (6 Total)
+### Programs (5 Total)
 1. **Macaronis** - Ages 6 months to 3 years
 2. **Yankee Doodle** - Ages 4-5 (PreK-K)
 3. **Tycoons** - Grades 1-2
-4. **Seekers** - Grades 3-5
-5. **Pioneers** - Grades 6-8
-6. **Patriots** - Grades 9-12
+4. **Seekers** - Grades 3-4
+5. **Pioneers & Patriots** - Grades 5-12, taught together as one class
+
+Winter 2027 (January 4–March 12, Monday/Wednesday/Friday) registration is open to everyone with a parent account. Half day is $1,050 (9:00 AM–noon). Full day is $1,500 (9:00 AM–3:00 PM). Annual membership is $125, paid at checkout with tuition. ASA is a private classical drop-off homeschool co-op in Brighton (250 Edgewood Ave, Rochester, NY 14618), not a school.
 
 ### Curriculum Sources
 Hillsdale College, Literacy Essentials, IEW, WOL, Dimensions Math, PragerU, MENSA, Tuttle Twins
@@ -170,7 +171,7 @@ All transactional emails are sent using raw HTML through SendGrid's API:
 1. **Contact form** (`/api/contact-inquiry`) → notification to `contact@americanseekersacademy.com`
 2. **Location suggestion** (`/api/location-suggestions`) → notification to `contact@americanseekersacademy.com`
 3. **Program info request** (`/api/program-info-request`) → welcome email + PDF link sent to the parent
-4. **Registration waitlist** (`/api/registration-waitlist`) → confirmation email to parent (Fall 2026 launch)
+4. **Location waitlist** (`/api/registration-waitlist`) → confirmation email to parent (date-neutral location waitlist, not a session opening date)
 5. **Published announcements** — when an admin publishes a new announcement, notification emails are sent to previous contact inquirers **and** newsletter subscribers (best-effort, non-blocking, deduplicated across both lists). Admins can also send individual test emails from the dashboard for preview.
 
 From address used: `"American Seekers Academy" <contact@americanseekersacademy.com>`

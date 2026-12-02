@@ -16,7 +16,14 @@ export interface Program {
   imageUrl: string;
   longDescription: string;
   pricing: ProgramPricing;
+  winterNote?: string;
 }
+
+/** Parent portal: sign in or create an account. */
+export const PORTAL_URL = "https://accounts.americanseekersacademy.com";
+
+/** Paid at checkout with session tuition. Same for every program. */
+export const ANNUAL_MEMBERSHIP = 125;
 
 export const extracurriculars = [
   "Latin",
@@ -62,7 +69,7 @@ export const programs: Program[] = [
   },
   {
     slug: "yankee-doodle",
-    name: "Yankee Doodles",
+    name: "Yankee Doodle",
     ageRange: "Ages 4-5",
     grades: "PreK-K",
     description: "Builds foundational skills through a classical education model, emphasizing literacy, counting, and responsibility. Hands-on, kinesthetic activities engage young learners, fostering a love for learning and civic virtue.",
@@ -82,7 +89,7 @@ export const programs: Program[] = [
     ],
     ihipHours: "180-450 hours/year",
     imageUrl: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
-    longDescription: "A meaningful, human connection with a teacher is an invaluable benefit to a child. We believe mentors are a necessary attribute of the traditional school model that homeschoolers can greatly benefit from. The Yankee Doodles class (ages 4–5, PreK–K) builds foundational skills through a classical education model, emphasizing literacy, counting, and responsibility. Hands-on, kinesthetic activities engage young learners, fostering a love for learning and civic virtue. The program supports homeschooling families by providing a structured yet flexible curriculum. Using Literacy Essentials, Primary Phonics, Dimensions Math, and resources like Tuttle Twins and Our America (Abeka), students master short vowel sounds, decode CVC words, count to 10, perform basic addition, and understand American symbols and figures.",
+    longDescription: "A meaningful, human connection with a teacher is an invaluable benefit to a child. We believe mentors are a necessary attribute of the traditional school model that homeschoolers can greatly benefit from. The Yankee Doodle class (ages 4–5, PreK–K) builds foundational skills through a classical education model, emphasizing literacy, counting, and responsibility. Hands-on, kinesthetic activities engage young learners, fostering a love for learning and civic virtue. The program supports homeschooling families by providing a structured yet flexible curriculum. Using Literacy Essentials, Primary Phonics, Dimensions Math, and resources like Tuttle Twins and Our America (Abeka), students master short vowel sounds, decode CVC words, count to 10, perform basic addition, and understand American symbols and figures.",
     pricing: { halfDay: 1050, fullDay: 1500 }
   },
   {
@@ -108,12 +115,13 @@ export const programs: Program[] = [
     ihipHours: "180-450 hours/year",
     imageUrl: "https://images.unsplash.com/photo-1629196911514-cfd65aa4a048?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
     longDescription: "A meaningful, human connection with a teacher is an invaluable benefit to a child. We believe mentors are a necessary attribute of the traditional school model that homeschoolers can greatly benefit from. The Tycoons class (grades 1–2) dives into Literacy Essentials building a strong foundation necessary for developing reading and writing skills. Throughout a 3 hour period, 3 days a week, students receive in person instruction using structured curricula that covers all common subjects and highlights America's founding principles. In a positive and social environment, the ASA model emphasizes self-governance, critical thinking and entrepreneurship. With day to day consistency and rhythm, your child will benefit from a well rounded routine created with exceptional educational activities and quality arts & crafts. Designed for homeschooling families, this program balances learning and living, inspiring children for a lifelong love of discovery.",
+    winterNote: "Winter 2027 theme: entrepreneurship. Tycoons run a Play-Doh food truck.",
     pricing: { halfDay: 1050, fullDay: 1500 }
   },
   {
     slug: "seekers",
     name: "Seekers",
-    ageRange: "Grades 3-5",
+    ageRange: "Grades 3-4",
     grades: "Elementary",
     description: "Goes deeper into liberal arts, sharpening reading and writing skills while pushing students intellectually with structured curricula covering all common subjects and America's founding principles.",
     keyFocus: [
@@ -132,59 +140,55 @@ export const programs: Program[] = [
     ],
     ihipHours: "180-450 hours/year",
     imageUrl: "https://images.unsplash.com/photo-1525373698358-041e3a460346?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
-    longDescription: "A meaningful, human connection with a teacher is an invaluable benefit to a child. We believe mentors are a necessary attribute of the traditional school model that homeschoolers can greatly benefit from. The Seekers class (grades 3–5) goes deeper into liberal arts, sharpening their reading and writing skills while pushing them intellectually throughout a 3 hour period, 3 days a week with structured curricula that covers all common subjects and highlights America's founding principles. In a positive and social environment, the ASA model emphasizes self-governance, critical thinking and entrepreneurship. With day to day consistency and rhythm, your child will benefit from a well rounded routine created with exceptional educational activities and quality arts & crafts. Designed for homeschooling families, this program balances learning and living, inspiring children for a lifelong love of discovery.",
+    longDescription: "A meaningful, human connection with a teacher is an invaluable benefit to a child. We believe mentors are a necessary attribute of the traditional school model that homeschoolers can greatly benefit from. The Seekers class (grades 3–4) goes deeper into liberal arts, sharpening their reading and writing skills while pushing them intellectually throughout a 3 hour period, 3 days a week with structured curricula that covers all common subjects and highlights America's founding principles. In a positive and social environment, the ASA model emphasizes self-governance, critical thinking and entrepreneurship. With day to day consistency and rhythm, your child will benefit from a well rounded routine created with exceptional educational activities and quality arts & crafts. Designed for homeschooling families, this program balances learning and living, inspiring children for a lifelong love of discovery.",
+    winterNote: "Winter 2027 theme: entrepreneurship. Seekers run a baking business.",
     pricing: { halfDay: 1050, fullDay: 1500 }
   },
   {
-    slug: "pioneers",
-    name: "Pioneers",
-    ageRange: "Grades 6-8",
-    grades: "Middle School",
-    description: "Challenges students intellectually and philosophically with structured curricula covering all common subjects and highlighting America's founding principles, emphasizing self-governance, critical thinking, and entrepreneurship.",
+    slug: "pioneers-patriots",
+    name: "Pioneers & Patriots",
+    ageRange: "Grades 5-12",
+    grades: "Taught together as one class",
+    description: "Grades 5–12 meet together as one class. Students are challenged intellectually and prepared for civic leadership, with an emphasis on self-governance, critical thinking, and entrepreneurship.",
     keyFocus: [
       "Vocabulary, reading comprehension, and grammar",
-      "Pre-algebra, fractions, and geometry",
+      "Pre-algebra through algebra and geometry",
       "Physical sciences and microbiology",
-      "American history and key events",
-      "Budgeting and entrepreneurship",
-      "Persuasive speech writing with IEW"
+      "American history, civic principles, and key events",
+      "Budgeting, market economics, and entrepreneurship",
+      "Persuasive writing and speech with IEW"
     ],
     teachingMethods: [
-      "Socratic seminars on history and economics",
-      "Project-based learning with end-of-session projects",
-      "Hands-on science experiments and robot design",
-      "Collaborative storytelling and memorization"
+      "Socratic seminars on history, ethics, and economics",
+      "Project-based learning, including each student building a business",
+      "Hands-on science experiments",
+      "Speech writing and discussion"
     ],
     ihipHours: "180-450 hours/year",
     imageUrl: "https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
-    longDescription: "A meaningful, human connection with a teacher is an invaluable benefit to a child. We believe mentors are a necessary attribute of the traditional school model that homeschoolers can greatly benefit from. The Pioneers class (grades 6–8) challenges students intellectually and philosophically throughout a 3 hour period, 3 days a week with structured curricula that covers all common subjects and highlights America's founding principles. In a positive and social environment, the ASA model emphasizes self-governance, critical thinking and entrepreneurship. With day to day consistency and rhythm, your child will benefit from a well rounded routine created with exceptional educational activities and quality arts & crafts. Designed for homeschooling families, this program balances learning and living, inspiring children for a lifelong love of discovery.",
-    pricing: { halfDay: 1050, fullDay: 1500 }
-  },
-  {
-    slug: "patriots",
-    name: "Patriots",
-    ageRange: "Grades 9-12",
-    grades: "High School",
-    description: "Prepares students for intellectual and civic leadership with structured curricula covering all common subjects and highlighting America's founding principles, including college readiness and advanced classical education.",
-    keyFocus: [
-      "Advanced vocabulary and grammar analysis",
-      "Algebra, geometry, and advanced operations",
-      "Physical sciences and microbiology",
-      "Fact-based American history and civic principles",
-      "Market economics and personal finance",
-      "Ethical decision-making through Aristotle's Ethics"
-    ],
-    teachingMethods: [
-      "Socratic seminars on ethics and economics",
-      "Project-based marketing and map skills",
-      "Hands-on penny science experiments and robot design",
-      "Speech writing and Gettysburg Address recitation"
-    ],
-    ihipHours: "180-450 hours/year",
-    imageUrl: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
-    longDescription: "A meaningful, human connection with a teacher is an invaluable benefit to a child. We believe mentors are a necessary attribute of the traditional school model that homeschoolers can greatly benefit from. The Patriots class (grades 9–12) prepares students for intellectual and civic leadership throughout a 3 hour period, 3 days a week with structured curricula that covers all common subjects and highlights America's founding principles. In a positive and social environment, the ASA model emphasizes self-governance, critical thinking and entrepreneurship. With day to day consistency and rhythm, your child will benefit from a well rounded routine created with exceptional educational activities and quality arts & crafts. Designed for homeschooling families, this program balances learning and living, inspiring children for a lifelong love of discovery.",
+    longDescription: "A meaningful, human connection with a teacher is an invaluable benefit to a child. We believe mentors are a necessary attribute of the traditional school model that homeschoolers can greatly benefit from. Pioneers & Patriots (grades 5–12) meet together as one class. Students are challenged intellectually and prepared for civic leadership throughout a 3 hour period, 3 days a week, with structured curricula that cover common subjects and highlight America's founding principles. In a positive and social environment, the ASA model emphasizes self-governance, critical thinking, and entrepreneurship. With day to day consistency and rhythm, your child will benefit from a well rounded routine created with exceptional educational activities and quality arts and crafts. Designed for homeschooling families, this program balances learning and living, inspiring children for a lifelong love of discovery.",
+    winterNote: "Winter 2027 theme: entrepreneurship. Each Pioneers & Patriots student builds their own business.",
     pricing: { halfDay: 1050, fullDay: 1500 }
   }
+];
+
+/** Older URLs still open the combined grades 5–12 class. */
+const programAliases: Record<string, string> = {
+  pioneers: "pioneers-patriots",
+  patriots: "pioneers-patriots",
+};
+
+export function getProgramBySlug(slug: string): Program | undefined {
+  const resolved = programAliases[slug] ?? slug;
+  return programs.find((program) => program.slug === resolved);
+}
+
+export const programInterestOptions = [
+  { value: "macaronis", label: "Macaronis (Ages 6 months – 3 years)" },
+  { value: "yankee-doodle", label: "Yankee Doodle (Ages 4–5, PreK–K)" },
+  { value: "tycoons", label: "Tycoons (Grades 1–2)" },
+  { value: "seekers", label: "Seekers (Grades 3–4)" },
+  { value: "pioneers-patriots", label: "Pioneers & Patriots (Grades 5–12)" },
 ];
 
 export const curriculumSubjects = [
@@ -298,11 +302,11 @@ export const faqs = [
   },
   {
     question: "What days does the program run?",
-    answer: "Our program runs three days per week: Monday, Wednesday, and Friday. Classes begin at 9 AM and conclude by 12 PM, with extended class periods ending no later than 2 PM. Special events may have varying times."
+    answer: "Classes meet Monday, Wednesday, and Friday. Half day is 9:00 AM–12:00 PM ($1,050). Full day is 9:00 AM–3:00 PM ($1,500). An annual membership of $125 is paid at checkout with tuition. Winter 2027 runs January 4–March 12, 2027. Special events may have varying times."
   },
   {
-    question: "Is ASA only for certain religious or political backgrounds?",
-    answer: "We welcome anyone to study here regardless of their faith tradition, political affiliation, or personal ideologies. We do not teach religious doctrine, though we do examine the role of the Creator in our founding documents and as contained within the design of our government. Our curriculum emphasizes civic virtue, responsible citizenship, and American values."
+    question: "Is ASA only for families from certain backgrounds?",
+    answer: "We welcome anyone to study here regardless of personal background or political affiliation. We do not teach religious doctrine. Classes look at the language of the founding documents and the design of the U.S. government. Our curriculum emphasizes civic virtue, responsible citizenship, and American values."
   },
   {
     question: "How does the drop-off program work?",
@@ -332,7 +336,7 @@ export const testimonials = [
 export const locations = [
   {
     name: "Brighton Campus",
-    address: "",
+    address: "250 Edgewood Ave, Rochester, NY 14618",
     hours: "Monday, Wednesday, Friday 9am-3pm"
   },
   {
@@ -369,6 +373,7 @@ export const locationPages: Record<string, LocationPageData> = {
     heroSubtitle: "Classical education for homeschool families in Brighton and surrounding communities.",
     intro: "Our Brighton campus provides a warm, structured environment where students receive rich in-person instruction while families maintain the flexibility of homeschooling.",
     schedule: "Monday, Wednesday, Friday | 9:00 AM – 3:00 PM",
+    address: "250 Edgewood Ave, Rochester, NY 14618",
     localHighlights: [
       "Conveniently located for families in Brighton, Pittsford, and Irondequoit",
       "Strong community of local homeschool families",

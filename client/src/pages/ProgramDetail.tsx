@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useRoute, Link } from "wouter";
-import { programs, extracurriculars } from "@/lib/constants";
+import { ANNUAL_MEMBERSHIP, extracurriculars, getProgramBySlug, PORTAL_URL } from "@/lib/constants";
 import { ChevronLeft, Clock, DollarSign, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -23,23 +23,16 @@ const programImages: Record<string, string> = {
   "seekers": classroomKids,
   "pioneers": pioneersImage,
   "patriots": patriotsImage,
+  "pioneers-patriots": pioneersImage,
 };
 
 const ProgramDetail = () => {
   const [, params] = useRoute("/programs/:slug");
-  const [program, setProgram] = useState(programs[0]);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const program = params?.slug ? getProgramBySlug(params.slug) : undefined;
 
   useEffect(() => {
-    // Find the program that matches the slug in the URL
-    if (params?.slug) {
-      const foundProgram = programs.find(p => p.slug === params.slug);
-      if (foundProgram) {
-        setProgram(foundProgram);
-        // Scroll to top when program changes
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }, [params?.slug]);
 
   if (!program) {
@@ -86,7 +79,7 @@ const ProgramDetail = () => {
             <p className="text-lg text-neutral-600 mb-6">{program.ageRange} | {program.grades}</p>
             
             <img 
-              src={programImages[program.slug] || program.imageUrl} 
+              src={programImages[params?.slug || ""] || programImages[program.slug] || program.imageUrl} 
               alt={program.name} 
               className="w-full h-auto object-cover rounded-lg shadow-md mb-8"
               style={{ maxHeight: '400px' }} 
@@ -94,6 +87,11 @@ const ProgramDetail = () => {
             
             <h2 className="text-2xl font-semibold mb-4">Program Overview</h2>
             <p className="text-lg mb-6">{program.longDescription}</p>
+            {program.winterNote && (
+              <p className="text-base mb-6 rounded-lg bg-accent/10 border border-accent/20 p-4">
+                {program.winterNote}
+              </p>
+            )}
             
             <Separator className="my-8" />
             
@@ -232,18 +230,24 @@ const ProgramDetail = () => {
                   ) : (
                     <p className="text-sm text-neutral-600 italic">{program.pricing.note || "Contact us for pricing"}</p>
                   )}
+                  <p className="text-sm text-neutral-700 mt-4 bg-neutral-50 border border-neutral-200 rounded-lg p-3">
+                    Annual membership <span className="font-semibold">${ANNUAL_MEMBERSHIP}</span>, paid at checkout with tuition.
+                  </p>
                 </div>
                 
                 <Separator className="my-6" />
                 
+                <p className="text-sm text-neutral-700 mb-4">
+                  Winter 2027 registration is open to everyone with a parent account. January 4 – March 12, Monday, Wednesday, and Friday.
+                </p>
                 <a 
-                  href="https://accounts.americanseekersacademy.com/register/2OSQEAY3"
+                  href={PORTAL_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full mb-4 inline-flex items-center justify-center bg-[hsl(38,75%,45%)] hover:bg-[hsl(38,75%,40%)] text-white px-6 py-4 text-base font-bold rounded-lg shadow-lg transition-all duration-200 hover:shadow-xl"
                   data-testid="program-register-btn"
                 >
-                  Register Now
+                  Sign in or create an account
                 </a>
                 
                 <button 

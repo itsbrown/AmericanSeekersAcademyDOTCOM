@@ -17,6 +17,7 @@ const programPdfUrls: Record<string, string> = {
   "seekers": "/pdfs/seekers.pdf",
   "pioneers": "/pdfs/pioneers.pdf",
   "patriots": "/pdfs/patriots.pdf",
+  "pioneers-patriots": "/pdfs/pioneers.pdf",
 };
 
 async function addHubSpotContact(email: string, name: string, extraProperties?: Record<string, string>) {
@@ -302,16 +303,15 @@ async function sendWaitlistConfirmationEmail(entry: { name: string; email: strin
         <div style="max-width: 600px; margin: 0 auto; padding: 0;">
           <div style="background-color: #1e3a5f; padding: 32px 40px; text-align: center;">
             <h1 style="color: #ffffff; font-size: 28px; margin: 0 0 4px 0;">American Seekers Academy</h1>
-            <p style="color: #c4a052; margin: 0; font-size: 14px; letter-spacing: 1px; text-transform: uppercase;">Fall 2026 Registration</p>
+            <p style="color: #c4a052; margin: 0; font-size: 14px; letter-spacing: 1px; text-transform: uppercase;">Location waitlist</p>
           </div>
           <div style="padding: 40px; background-color: #ffffff;">
             <h2 style="color: #1e3a5f; margin-top: 0;">You're on the waitlist, ${entry.name.split(" ")[0]}!</h2>
-            <p>Thank you for your interest in American Seekers Academy. We've saved your spot on the <strong>Fall 2026 Registration Waitlist</strong>.</p>
+            <p>Thank you for your interest in American Seekers Academy. We've saved your spot on the <strong>location waitlist</strong>.</p>
             <div style="background-color: #f5f0e8; border-left: 4px solid #c4a052; padding: 16px 20px; border-radius: 4px; margin: 24px 0;">
-              <p style="margin: 0 0 8px 0;"><strong>Registration Opens:</strong> May 27, 2026</p>
-              ${programLabel ? `<p style="margin: 0;"><strong>Program Interest:</strong> ${programLabel}</p>` : ""}
+              ${programLabel ? `<p style="margin: 0;"><strong>Program interest:</strong> ${programLabel}</p>` : `<p style="margin: 0;">We'll contact you when registration opens for the location you asked about.</p>`}
             </div>
-            <p>We'll reach out to you directly on <strong>May 27th</strong> so you can be among the first to secure your family's spot before classes fill up.</p>
+            <p>This note is for a campus that is not open yet. We'll reach out when there is news about that location. It is not a dated registration opening.</p>
             <p>In the meantime, feel free to explore our programs and curriculum at <a href="https://americanseekersacademy.com" style="color: #c4a052;">americanseekersacademy.com</a>.</p>
             <p style="margin-top: 32px;">We look forward to welcoming your family,</p>
             <p><strong>The American Seekers Academy Team</strong><br>
@@ -328,7 +328,7 @@ async function sendWaitlistConfirmationEmail(entry: { name: string; email: strin
   return sendEmailSafe({
     to: entry.email,
     toName: entry.name,
-    subject: "You're on the Fall 2026 Waitlist — American Seekers Academy",
+    subject: "You're on the waitlist — American Seekers Academy",
     htmlContent,
     flow: "waitlist",
   });
@@ -941,7 +941,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         "/terms-of-use",
         "/sms-policy",
       ];
-      const programSlugs = ["macaronis", "yankee-doodle", "tycoons", "seekers", "pioneers", "patriots"];
+      const programSlugs = ["macaronis", "yankee-doodle", "tycoons", "seekers", "pioneers-patriots", "pioneers", "patriots"];
       const locationSlugs = ["brighton", "greece", "victor"];
 
       const urls = [
@@ -1293,7 +1293,7 @@ ${urls
       email: recipientEmail,
       phone: "555-000-0000",
       programSlug: "seekers",
-      programName: "Seekers (Grades 3–5)",
+      programName: "Seekers (Grades 3–4)",
     };
 
     await storage.createProgramInfoRequest(testRequest);

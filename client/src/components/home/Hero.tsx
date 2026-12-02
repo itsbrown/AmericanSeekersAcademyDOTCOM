@@ -1,4 +1,5 @@
 import { ArrowRight, BookOpen, Users } from "lucide-react";
+import { PORTAL_URL } from "@/lib/constants";
 import classroomImage from "@assets/PXL_20250908_131653431_1765832046382.jpg";
 
 const Hero = () => {
@@ -40,8 +41,11 @@ const Hero = () => {
             </h1>
             
             {/* Description */}
-            <p className="text-lg md:text-xl mb-8 text-white/90 leading-relaxed max-w-xl">
+            <p className="text-lg md:text-xl mb-4 text-white/90 leading-relaxed max-w-xl">
               We cultivate civic virtue, academic excellence, and lifelong friendships through in-person classical education for homeschool families.
+            </p>
+            <p className="text-base md:text-lg mb-8 text-[hsl(38,75%,55%)] font-semibold max-w-xl" data-testid="hero-winter-registration">
+              Winter 2027 registration is open to everyone with a parent account.
             </p>
             
             {/* Stats Row */}
@@ -59,13 +63,13 @@ const Hero = () => {
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
               <a 
-                href="https://accounts.americanseekersacademy.com/register/2OSQEAY3"
+                href={PORTAL_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center bg-[hsl(38,75%,45%)] hover:bg-[hsl(38,75%,40%)] text-white px-10 py-5 text-lg font-bold rounded-lg shadow-xl transition-all duration-300 cursor-pointer hover:scale-105 hover:shadow-2xl"
                 data-testid="hero-register-btn"
               >
-                Register Now
+                Winter 2027 Registration
                 <ArrowRight className="ml-2 h-6 w-6" />
               </a>
               <a 

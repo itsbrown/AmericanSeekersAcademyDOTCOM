@@ -6,7 +6,6 @@ import classroomKids from "@assets/96CA5F6D-E59D-4895-9B53-169540E63F4A_17657530
 import writingKid from "@assets/20251027_105131_1765752909793.jpg";
 import learningKids from "@assets/IMG_0906_1765752944366.jpeg";
 import pioneersImage from "@assets/IMG_7156_1765776150637.jpeg";
-import patriotsImage from "@assets/PXL_20250908_143504765.MP_1765774245494.jpg";
 
 const programsData = [
   {
@@ -18,7 +17,7 @@ const programsData = [
   },
   {
     slug: "yankee-doodle",
-    name: "Yankee Doodles",
+    name: "Yankee Doodle",
     ageRange: "Ages 4-5 (PreK-K)",
     description: "Builds foundational skills through a classical education model, emphasizing literacy, counting, and responsibility. Hands-on, kinesthetic activities engage young learners, fostering a love for learning.",
     imageUrl: writingKid,
@@ -33,23 +32,16 @@ const programsData = [
   {
     slug: "seekers",
     name: "Seekers",
-    ageRange: "Grades 3-5",
+    ageRange: "Grades 3-4",
     description: "Goes deeper into liberal arts, sharpening reading and writing skills while pushing students intellectually with structured curricula covering all common subjects.",
     imageUrl: classroomKids,
   },
   {
-    slug: "pioneers",
-    name: "Pioneers",
-    ageRange: "Grades 6-8",
-    description: "Challenges students intellectually and philosophically with structured curricula highlighting America's founding principles, emphasizing self-governance and critical thinking.",
+    slug: "pioneers-patriots",
+    name: "Pioneers & Patriots",
+    ageRange: "Grades 5-12",
+    description: "Grades 5–12 meet together as one class, with structured curricula highlighting America's founding principles, self-governance, critical thinking, and entrepreneurship.",
     imageUrl: pioneersImage,
-  },
-  {
-    slug: "patriots",
-    name: "Patriots",
-    ageRange: "Grades 9-12",
-    description: "Prepares students for intellectual and civic leadership with structured curricula covering all common subjects and highlighting America's founding principles.",
-    imageUrl: patriotsImage,
   }
 ];
 
@@ -111,11 +103,13 @@ const Programs = () => {
 
         <div className="mt-14 text-center">
           <a 
-            href="#contact" 
+            href="https://accounts.americanseekersacademy.com"
+            target="_blank"
+            rel="noopener noreferrer"
             className="btn-primary text-base"
             data-testid="programs-enroll-btn"
           >
-            Enroll Your Child Today
+            Register for Winter 2027
             <ArrowRight className="ml-2 h-5 w-5" />
           </a>
         </div>
