@@ -247,6 +247,12 @@ All sensitive admin data endpoints are protected by the `requireAdmin` middlewar
 
 Note: The admin SPA pages themselves are publicly routable (common pattern for simple tools). Only the data APIs are gated.
 
+## Recommended Resources
+
+Public page at `/resources` lists optional Tuttle Twins books, audiobooks, courses, and gift cards. Affiliate links use `?ref=ASA_cb` and `rel="sponsored noopener"`.
+
+Colors on that page only are navy `#1B365D`, gold `#C4A35A`, and cream `#F4EEDF`. Site-wide tokens in this file, `client/src/index.css`, and `tailwind.config.ts` are unchanged. The header band uses a display crop of `attached_assets/ASA_Logo_2025_landscape_1765749079703.png`.
+
 ## Redirects
 
 Server-side redirects are defined in `server/routes.ts` at the top of `registerRoutes()`.

@@ -8,7 +8,7 @@ const Footer = () => {
     <footer id="contact" className="bg-foreground text-white pt-16 pb-8" role="contentinfo">
       <div className="container-custom">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-          <div>
+          <div className="min-w-0">
             <Link href="/" className="inline-block mb-4" aria-label="American Seekers Academy Home">
               <img src={logoImage} alt="American Seekers Academy" className="h-12 w-auto" />
             </Link>
@@ -49,7 +49,7 @@ const Footer = () => {
             </div>
           </div>
           
-          <div>
+          <div className="min-w-0">
             <h3 className="text-lg font-bold text-white mb-6">Programs</h3>
             <ul className="space-y-3" role="list">
               {programs.map(program => (
@@ -66,7 +66,7 @@ const Footer = () => {
             </ul>
           </div>
           
-          <div>
+          <div className="min-w-0">
             <h3 className="text-lg font-bold text-white mb-6">Quick Links</h3>
             <ul className="space-y-3" role="list">
               <li><Link href="/#home" className="text-white/70 hover:text-accent transition-colors duration-200">Home</Link></li>
@@ -74,6 +74,7 @@ const Footer = () => {
               <li><Link href="/#curriculum" className="text-white/70 hover:text-accent transition-colors duration-200">Curriculum</Link></li>
               <li><Link href="/#locations" className="text-white/70 hover:text-accent transition-colors duration-200">Locations</Link></li>
               <li><Link href="/#faq" className="text-white/70 hover:text-accent transition-colors duration-200">FAQ</Link></li>
+              <li><Link href="/resources" className="text-white/70 hover:text-accent transition-colors duration-200">Recommended Resources</Link></li>
               <li><a href="https://accounts.americanseekersacademy.com/store/american-seekers-academy" target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-accent transition-colors duration-200">Store</a></li>
               <li><Link href="/employment" className="text-white/70 hover:text-accent transition-colors duration-200">Become a Mentor</Link></li>
               <li><a href="https://givebutter.com/american-seekers-academy" target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-accent transition-colors duration-200">Donate</a></li>
@@ -83,7 +84,7 @@ const Footer = () => {
             </ul>
           </div>
           
-          <div>
+          <div className="min-w-0">
             <h3 className="text-lg font-bold text-white mb-6">Contact Us</h3>
             <ul className="space-y-4" role="list">
               <li className="flex items-center">
@@ -94,8 +95,8 @@ const Footer = () => {
               </li>
               <li className="flex items-center">
                 <Mail className="h-5 w-5 mr-3 text-accent flex-shrink-0" aria-hidden="true" />
-                <a href="mailto:contact@americanseekersacademy.com" className="text-white/70 hover:text-accent transition-colors duration-200">
-                  contact@americanseekersacademy.com
+                <a href="mailto:contact@americanseekersacademy.com" className="min-w-0 text-white/70 hover:text-accent transition-colors duration-200">
+                  contact@<wbr />americanseekersacademy.com
                 </a>
               </li>
             </ul>
