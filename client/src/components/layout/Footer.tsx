@@ -3,6 +3,14 @@ import { programs } from "@/lib/constants";
 import { Phone, Mail, Facebook, Instagram, Twitter } from "lucide-react";
 import logoImage from "@assets/ASA_Logos-transparent-white&red_1765765829361.png";
 
+function footerProgramLabel(name: string, ageRange: string): string {
+  const plainAge = ageRange
+    .replace(/^Ages\b/, "ages")
+    .replace(/^Grades\b/, "grades")
+    .replace(/\s*-\s*/g, " to ");
+  return `${name}, ${plainAge}`;
+}
+
 const Footer = () => {
   return (
     <footer id="contact" className="bg-foreground text-white pt-16 pb-8" role="contentinfo">
@@ -13,7 +21,7 @@ const Footer = () => {
               <img src={logoImage} alt="American Seekers Academy" className="h-12 w-auto" />
             </Link>
             <p className="text-white/70 mb-6 leading-relaxed">
-              Created by a homeschool family for other parents who want more for their children's education.
+              Created by a family for other parents who want more for their children's education.
             </p>
             <div className="flex space-x-4">
               <a 
@@ -59,7 +67,7 @@ const Footer = () => {
                     className="text-white/70 hover:text-accent transition-colors duration-200"
                     data-testid={`footer-program-${program.slug}`}
                   >
-                    {program.name} ({program.ageRange})
+                    {footerProgramLabel(program.name, program.ageRange)}
                   </Link>
                 </li>
               ))}
@@ -90,7 +98,7 @@ const Footer = () => {
               <li className="flex items-center">
                 <Phone className="h-5 w-5 mr-3 text-accent flex-shrink-0" aria-hidden="true" />
                 <a href="tel:+15852102021" className="text-white/70 hover:text-accent transition-colors duration-200">
-                  (585) 210-2021
+                  585-210-2021
                 </a>
               </li>
               <li className="flex items-center">
