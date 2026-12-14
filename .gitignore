@@ -4,3 +4,7 @@ dist
 server/public
 vite.config.ts.*
 *.tar.gz
+e2e/screenshots/
+test-results/
+playwright-report/
+blob-report/

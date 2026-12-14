@@ -12,6 +12,7 @@ import SmsPolicy from "@/pages/SmsPolicy";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
 import TermsOfUse from "@/pages/TermsOfUse";
 import Employment from "@/pages/Employment";
+import Resources from "@/pages/Resources";
 import LocationHub from "@/components/LocationHub";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -30,6 +31,7 @@ function Router() {
       <Route path="/privacy-policy" component={PrivacyPolicy} />
       <Route path="/terms-of-use" component={TermsOfUse} />
       <Route path="/employment" component={Employment} />
+      <Route path="/resources" component={Resources} />
       <Route path="/brighton" component={() => <LocationHub citySlug="brighton" />} />
       <Route path="/greece">
         <Redirect to="/" replace />
