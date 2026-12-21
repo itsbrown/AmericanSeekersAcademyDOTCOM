@@ -1,5 +1,5 @@
 import { ArrowRight, CalendarClock } from "lucide-react";
-import { ANNUAL_MEMBERSHIP, PORTAL_URL } from "@/lib/constants";
+import { ANNUAL_MEMBERSHIP, PORTAL_URL, WINTER_2027_TOUR_SUMMARY } from "@/lib/constants";
 
 const facts = [
   { label: "Half day", detail: "9:00 AM – noon", price: "$1,050" },
@@ -22,8 +22,11 @@ export default function RegistrationBanner() {
               January 4 – March 12, 2027 · Monday, Wednesday, and Friday
             </p>
           </div>
-          <p className="text-white/85 text-lg leading-relaxed mb-8">
+          <p className="text-white/85 text-lg leading-relaxed mb-4">
             Open to everyone with a parent account. Sign in or create an account to register.
+          </p>
+          <p className="text-white/80 text-base md:text-lg leading-relaxed mb-8" data-testid="winter-registration-tours">
+            {WINTER_2027_TOUR_SUMMARY}
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left mb-8">
