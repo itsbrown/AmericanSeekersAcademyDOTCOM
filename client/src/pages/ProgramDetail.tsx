@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useRoute, Link } from "wouter";
-import { ANNUAL_MEMBERSHIP, extracurriculars, getProgramBySlug, PORTAL_URL } from "@/lib/constants";
+import { ANNUAL_MEMBERSHIP, extracurriculars, getProgramBySlug, PORTAL_URL, WINTER_2027_TOUR_SUMMARY } from "@/lib/constants";
 import { ChevronLeft, Clock, DollarSign, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -237,8 +237,11 @@ const ProgramDetail = () => {
                 
                 <Separator className="my-6" />
                 
-                <p className="text-sm text-neutral-700 mb-4">
+                <p className="text-sm text-neutral-700 mb-2">
                   Winter 2027 registration is open to everyone with a parent account. January 4 – March 12, Monday, Wednesday, and Friday.
+                </p>
+                <p className="text-sm text-neutral-700 mb-4" data-testid="program-winter-tours">
+                  {WINTER_2027_TOUR_SUMMARY}
                 </p>
                 <a 
                   href={PORTAL_URL}

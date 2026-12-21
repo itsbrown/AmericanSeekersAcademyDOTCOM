@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { ANNUAL_MEMBERSHIP, locationPages, PORTAL_URL, type LocationPageData } from "@/lib/constants";
+import { ANNUAL_MEMBERSHIP, locationPages, PORTAL_URL, WINTER_2027_TOUR_SUMMARY, type LocationPageData } from "@/lib/constants";
 import { MapPin, Clock, Users } from "lucide-react";
 import WaitlistForm from "./WaitlistForm";
 
@@ -125,6 +125,9 @@ export default function LocationHub({ citySlug }: LocationHubProps) {
                 <p className="text-white/85 mb-4 max-w-2xl mx-auto">
                   January 4 – March 12, 2027 · Monday, Wednesday, and Friday at 250 Edgewood Ave.
                   Open to everyone with a parent account.
+                </p>
+                <p className="text-white/80 text-sm mb-4 max-w-2xl mx-auto" data-testid="brighton-winter-tours">
+                  {WINTER_2027_TOUR_SUMMARY}
                 </p>
                 <p className="text-white/80 text-sm mb-6">
                   Half day (9:00 AM – noon) $1,050 · Full day (9:00 AM – 3:00 PM) $1,500 · Annual membership ${ANNUAL_MEMBERSHIP}, paid at checkout with tuition.

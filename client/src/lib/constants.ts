@@ -22,6 +22,11 @@ export interface Program {
 /** Parent portal: sign in or create an account. */
 export const PORTAL_URL = "https://accounts.americanseekersacademy.com";
 
+/** Winter 2027 in-person tour window. Weeks 2 through 8 of the session. */
+export const WINTER_2027_TOUR_DATES = "January 11 through February 26, 2027";
+export const WINTER_2027_TOUR_SUMMARY =
+  "Winter 2027 tours run January 11 through February 26, 2027. Tours last up to 30 minutes, and children are welcome.";
+
 /** Paid at checkout with session tuition. Same for every program. */
 export const ANNUAL_MEMBERSHIP = 125;
 

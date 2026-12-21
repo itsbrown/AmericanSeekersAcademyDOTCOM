@@ -49,7 +49,7 @@ American Seekers Academy is a full-stack web application for a classical educati
 4. **Seekers** - Grades 3-4
 5. **Pioneers & Patriots** - Grades 5-12, taught together as one class
 
-Winter 2027 (January 4–March 12, Monday/Wednesday/Friday) registration is open to everyone with a parent account. Half day is $1,050 (9:00 AM–noon). Full day is $1,500 (9:00 AM–3:00 PM). Annual membership is $125, paid at checkout with tuition. ASA is a private classical drop-off homeschool co-op in Brighton (250 Edgewood Ave, Rochester, NY 14618), not a school.
+Winter 2027 (January 4–March 12, Monday/Wednesday/Friday) registration is open to everyone with a parent account. Half day is $1,050 (9:00 AM–noon). Full day is $1,500 (9:00 AM–3:00 PM). Annual membership is $125, paid at checkout with tuition. Winter 2027 tours run January 11 through February 26, 2027, during Weeks 2 through 8. Tours last up to 30 minutes, and children are welcome. ASA is a private classical drop-off homeschool co-op in Brighton (250 Edgewood Ave, Rochester, NY 14618), not a school.
 
 ### Curriculum Sources
 Hillsdale College, Literacy Essentials, IEW, WOL, Dimensions Math, PragerU, MENSA, Tuttle Twins
