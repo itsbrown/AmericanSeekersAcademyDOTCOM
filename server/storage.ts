@@ -11,6 +11,7 @@ import {
   announcements, type Announcement, type InsertAnnouncement,
   emailTestRuns, type EmailTestRun,
   registrationWaitlist, type RegistrationWaitlistEntry, type InsertRegistrationWaitlist,
+  agentCheckins, type AgentCheckin, type InsertAgentCheckin,
 } from "@shared/schema";
 
 export interface IStorage {
@@ -71,6 +72,10 @@ export interface IStorage {
   // Registration waitlist methods
   createRegistrationWaitlistEntry(entry: InsertRegistrationWaitlist): Promise<RegistrationWaitlistEntry>;
   getRegistrationWaitlistEntries(): Promise<RegistrationWaitlistEntry[]>;
+
+  // Agent check-in methods
+  createAgentCheckin(entry: InsertAgentCheckin): Promise<AgentCheckin>;
+  getAgentCheckins(): Promise<AgentCheckin[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -334,6 +339,19 @@ export class DatabaseStorage implements IStorage {
 
   async getRegistrationWaitlistEntries(): Promise<RegistrationWaitlistEntry[]> {
     return await db.select().from(registrationWaitlist).orderBy(desc(registrationWaitlist.createdAt));
+  }
+
+  // Agent check-in methods
+  async createAgentCheckin(entry: InsertAgentCheckin): Promise<AgentCheckin> {
+    const [created] = await db.insert(agentCheckins).values({
+      ...entry,
+      createdAt: new Date(),
+    }).returning();
+    return created;
+  }
+
+  async getAgentCheckins(): Promise<AgentCheckin[]> {
+    return await db.select().from(agentCheckins).orderBy(desc(agentCheckins.createdAt));
   }
 }
 
