@@ -1,6 +1,10 @@
 import { pgTable, text, serial, integer, boolean, timestamp } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
+import {
+  agentCheckinApiSurfaceEnum,
+  agentCheckinRegistrationModeEnum,
+} from "./agentCheckin";
 
 // =============================================================================
 // SCHEMA NOTES
@@ -244,3 +248,40 @@ export const insertAnnouncementSchema = createInsertSchema(announcements).omit({
 
 export type InsertAnnouncement = z.infer<typeof insertAnnouncementSchema>;
 export type Announcement = typeof announcements.$inferSelect;
+
+export const agentCheckins = pgTable("agent_checkins", {
+  id: serial("id").primaryKey(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  registrationMode: text("registration_mode").notNull(),
+  apiSurface: text("api_surface"),
+  purpose: text("purpose"),
+  userGoal: text("user_goal"),
+  questions: text("questions").array(),
+  childAgeBand: text("child_age_band"),
+  campusInterest: text("campus_interest"),
+  preferredContent: text("preferred_content"),
+  agentProduct: text("agent_product"),
+  agentProductVersion: text("agent_product_version"),
+  modelName: text("model_name"),
+  modelVersion: text("model_version"),
+  pagePath: text("page_path"),
+  referrerHost: text("referrer_host"),
+  uaFamily: text("ua_family"),
+  acceptLanguage: text("accept_language"),
+  signatureAgentPresent: boolean("signature_agent_present").notNull().default(false),
+  recommendedPath: text("recommended_path"),
+  humanHandoff: boolean("human_handoff").notNull().default(false),
+  piiScrubbed: boolean("pii_scrubbed").notNull().default(false),
+});
+
+export const insertAgentCheckinSchema = createInsertSchema(agentCheckins).omit({
+  id: true,
+  createdAt: true,
+}).extend({
+  registrationMode: z.enum(agentCheckinRegistrationModeEnum),
+  apiSurface: z.enum(agentCheckinApiSurfaceEnum).nullable().optional(),
+  questions: z.array(z.string()).nullable().optional(),
+});
+
+export type InsertAgentCheckin = z.infer<typeof insertAgentCheckinSchema>;
+export type AgentCheckin = typeof agentCheckins.$inferSelect;

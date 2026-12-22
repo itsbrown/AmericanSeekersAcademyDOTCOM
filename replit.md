@@ -107,6 +107,7 @@ Current schema includes:
 - `contactInquiries` - Contact form submissions (name, email, phone, message)
 - `blogPosts` - Blog posts (title, slug, excerpt, content, featuredImage, published, publishedAt, createdAt)
 - `emailTestRuns` - Audit log of admin email delivery tests (flow, sentTo, hubspotStatusId, hubspotSendId, apiAccepted, errorMessage, sentAt, inboxConfirmedAt, confirmedBy)
+- `agentCheckins` - DEV-only WebMCP agent check-in records. Optional self-reported fields plus passive request signals. Apply `migrations/0002_add_agent_checkins.sql` with psql. Never use db:push.
 
 The storage layer uses an interface pattern (`IStorage`) with a `DatabaseStorage` implementation for PostgreSQL persistence.
 
@@ -230,6 +231,10 @@ The public `POST /api/analytics/pageview` endpoint (used by `AnalyticsTracker.ts
   - `ANALYTICS_RATE_WINDOW_MINUTES`
 
 This provides basic protection against bots and abuse without affecting normal visitors.
+
+### WebMCP agent check-in POC
+
+A DEV-only, feature-flagged WebMCP tool can register `asa_agent_check_in` when `AGENT_CHECKIN_ENABLED=true`. The client mounts `AgentCheckIn` with no visible UI. Details, privacy guardrails, and Chrome flag testing notes are in `docs/webmcp-agent-checkin.md`. Default is off. Do not enable this in production as part of the POC.
 
 ### Admin Security
 

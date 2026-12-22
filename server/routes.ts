@@ -4,6 +4,7 @@ import { z } from "zod";
 import crypto from "crypto";
 import sgMail from "@sendgrid/mail";
 import { storage } from "./storage";
+import { attachAgentCheckinRoutes } from "./agentCheckin";
 import { insertLocationSuggestionSchema, insertNewsletterSchema, insertProgramInfoRequestSchema, insertContactInquirySchema, insertBlogPostSchema, updateBlogPostSchema, insertPageViewSchema, insertAnnouncementSchema, insertRegistrationWaitlistSchema, type Announcement } from "@shared/schema";
 import { fromZodError } from "zod-validation-error";
 import multer from "multer";
@@ -676,6 +677,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     
     next();
   };
+
+  attachAgentCheckinRoutes(app, {
+    storage,
+    requireAdmin: requireAdmin as any,
+  });
 
   // API routes for location suggestions
   app.post("/api/location-suggestions", async (req: Request, res: Response) => {
