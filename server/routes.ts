@@ -5,7 +5,9 @@ import crypto from "crypto";
 import sgMail from "@sendgrid/mail";
 import { storage } from "./storage";
 import { attachAgentCheckinRoutes } from "./agentCheckin";
-import { insertLocationSuggestionSchema, insertNewsletterSchema, insertProgramInfoRequestSchema, insertContactInquirySchema, insertBlogPostSchema, updateBlogPostSchema, insertPageViewSchema, insertAnnouncementSchema, insertRegistrationWaitlistSchema, type Announcement } from "@shared/schema";
+import { attachPublicFormRoutes } from "./publicFormRoutes";
+import { escapeHtml } from "@shared/escapeHtml";
+import { insertBlogPostSchema, updateBlogPostSchema, insertPageViewSchema, insertAnnouncementSchema, type Announcement } from "@shared/schema";
 import { fromZodError } from "zod-validation-error";
 import multer from "multer";
 import path from "path";
@@ -185,11 +187,11 @@ async function sendContactInquiryNotification(inquiry: { name: string; email: st
           
           <div style="background-color: #f5f5f5; padding: 20px; border-radius: 8px; margin: 20px 0;">
             <h2 style="color: #1e3a5f; margin-top: 0;">Contact Details</h2>
-            <p><strong>Name:</strong> ${inquiry.name}</p>
-            <p><strong>Email:</strong> <a href="mailto:${inquiry.email}">${inquiry.email}</a></p>
-            <p><strong>Phone:</strong> <a href="tel:${inquiry.phone}">${inquiry.phone}</a></p>
+            <p><strong>Name:</strong> ${escapeHtml(inquiry.name)}</p>
+            <p><strong>Email:</strong> <a href="mailto:${escapeHtml(inquiry.email)}">${escapeHtml(inquiry.email)}</a></p>
+            <p><strong>Phone:</strong> <a href="tel:${escapeHtml(inquiry.phone)}">${escapeHtml(inquiry.phone)}</a></p>
             <p><strong>Message:</strong></p>
-            <p style="background-color: white; padding: 15px; border-radius: 4px; border-left: 4px solid #c4a052;">${inquiry.message.replace(/\n/g, '<br>')}</p>
+            <p style="background-color: white; padding: 15px; border-radius: 4px; border-left: 4px solid #c4a052;">${escapeHtml(inquiry.message).replace(/\n/g, '<br>')}</p>
           </div>
           
           <p style="margin-top: 30px; font-size: 14px; color: #666;">
@@ -206,7 +208,7 @@ async function sendContactInquiryNotification(inquiry: { name: string; email: st
   return sendEmailSafe({
     to: notifyTo,
     toName: "American Seekers Academy",
-    subject: `New Contact Inquiry from ${inquiry.name}`,
+    subject: `New Contact Inquiry from ${inquiry.name.replace(/[\r\n]+/g, " ")}`,
     htmlContent,
     flow: "contact",
   });
@@ -222,10 +224,10 @@ async function sendLocationSuggestionNotification(suggestion: { name: string; em
           
           <div style="background-color: #f5f5f5; padding: 20px; border-radius: 8px; margin: 20px 0;">
             <h2 style="color: #1e3a5f; margin-top: 0;">Submission Details</h2>
-            <p><strong>Name:</strong> ${suggestion.name}</p>
-            <p><strong>Email:</strong> ${suggestion.email}</p>
-            <p><strong>Suggested Location:</strong> ${suggestion.location}</p>
-            ${suggestion.comments ? `<p><strong>Additional Comments:</strong> ${suggestion.comments}</p>` : ''}
+            <p><strong>Name:</strong> ${escapeHtml(suggestion.name)}</p>
+            <p><strong>Email:</strong> ${escapeHtml(suggestion.email)}</p>
+            <p><strong>Suggested Location:</strong> ${escapeHtml(suggestion.location)}</p>
+            ${suggestion.comments ? `<p><strong>Additional Comments:</strong> ${escapeHtml(suggestion.comments)}</p>` : ''}
           </div>
           
           <p style="margin-top: 30px; font-size: 14px; color: #666;">
@@ -241,7 +243,7 @@ async function sendLocationSuggestionNotification(suggestion: { name: string; em
   return sendEmailSafe({
     to: notifyTo,
     toName: "American Seekers Academy",
-    subject: `New Location Suggestion: ${suggestion.location}`,
+    subject: `New Location Suggestion: ${suggestion.location.replace(/[\r\n]+/g, " ")}`,
     htmlContent,
     flow: "location",
   });
@@ -258,11 +260,11 @@ async function sendProgramInfoEmail(to: string, name: string, programName: strin
     <html>
       <body style="font-family: 'Inter', Arial, sans-serif; line-height: 1.6; color: #1e3a5f;">
         <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
-          <h1 style="color: #1e3a5f;">Thank you for your interest, ${name}!</h1>
-          <p>We're excited that you want to learn more about our <strong>${programName}</strong> program at American Seekers Academy.</p>
+          <h1 style="color: #1e3a5f;">Thank you for your interest, ${escapeHtml(name)}!</h1>
+          <p>We're excited that you want to learn more about our <strong>${escapeHtml(programName)}</strong> program at American Seekers Academy.</p>
           <p>At American Seekers Academy, we cultivate civic virtue, academic excellence, and lifelong friendships through in-person classical education for homeschool families.</p>
-          <h2 style="color: #1e3a5f;">About ${programName}</h2>
-          <p>Our ${programName} program provides a structured yet flexible curriculum designed specifically for homeschooling families. Students benefit from:</p>
+          <h2 style="color: #1e3a5f;">About ${escapeHtml(programName)}</h2>
+          <p>Our ${escapeHtml(programName)} program provides a structured yet flexible curriculum designed specifically for homeschooling families. Students benefit from:</p>
           <ul>
             <li>In-person classical education 3 days a week</li>
             <li>Experienced mentors passionate about education</li>
@@ -270,7 +272,7 @@ async function sendProgramInfoEmail(to: string, name: string, programName: strin
             <li>IHIP-compliant curriculum</li>
           </ul>
           <p><strong>Download your program details:</strong></p>
-          <p><a href="${baseUrl}${pdfUrl}" style="background-color: #1e3a5f; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; display: inline-block;">Download ${programName} PDF</a></p>
+          <p><a href="${baseUrl}${pdfUrl}" style="background-color: #1e3a5f; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; display: inline-block;">Download ${escapeHtml(programName)} PDF</a></p>
           <h2 style="color: #1e3a5f;">Ready to Enroll?</h2>
           <p>We'd love to welcome your family to our community! Contact us to schedule a visit or begin the enrollment process.</p>
           <p><a href="${baseUrl}/#contact" style="background-color: #c4a052; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; display: inline-block;">Contact Us to Enroll</a></p>
@@ -287,7 +289,7 @@ async function sendProgramInfoEmail(to: string, name: string, programName: strin
   return sendEmailSafe({
     to,
     toName: name,
-    subject: `${programName} Program Information - American Seekers Academy`,
+    subject: `${programName.replace(/[\r\n]+/g, " ")} Program Information - American Seekers Academy`,
     htmlContent,
     flow: "program",
   });
@@ -295,8 +297,9 @@ async function sendProgramInfoEmail(to: string, name: string, programName: strin
 
 async function sendWaitlistConfirmationEmail(entry: { name: string; email: string; programInterest?: string }): Promise<EmailSendResult> {
   const programLabel = entry.programInterest
-    ? entry.programInterest.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase())
+    ? escapeHtml(entry.programInterest.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase()))
     : null;
+  const firstName = escapeHtml(entry.name.split(" ")[0] || entry.name);
 
   const htmlContent = `
     <html>
@@ -307,7 +310,7 @@ async function sendWaitlistConfirmationEmail(entry: { name: string; email: strin
             <p style="color: #c4a052; margin: 0; font-size: 14px; letter-spacing: 1px; text-transform: uppercase;">Location waitlist</p>
           </div>
           <div style="padding: 40px; background-color: #ffffff;">
-            <h2 style="color: #1e3a5f; margin-top: 0;">You're on the waitlist, ${entry.name.split(" ")[0]}!</h2>
+            <h2 style="color: #1e3a5f; margin-top: 0;">You're on the waitlist, ${firstName}!</h2>
             <p>Thank you for your interest in American Seekers Academy. We've saved your spot on the <strong>location waitlist</strong>.</p>
             <div style="background-color: #f5f0e8; border-left: 4px solid #c4a052; padding: 16px 20px; border-radius: 4px; margin: 24px 0;">
               ${programLabel ? `<p style="margin: 0;"><strong>Program interest:</strong> ${programLabel}</p>` : `<p style="margin: 0;">We'll contact you when registration opens for the location you asked about.</p>`}
@@ -683,152 +686,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
     requireAdmin: requireAdmin as any,
   });
 
-  // API routes for location suggestions
-  app.post("/api/location-suggestions", async (req: Request, res: Response) => {
-    try {
-      const validatedData = insertLocationSuggestionSchema.parse(req.body);
-      const suggestion = await storage.createLocationSuggestion(validatedData);
-      
-      // Send email notification via SendGrid (don't block on this)
-      sendLocationSuggestionNotification(validatedData).catch(err => {
-        console.error("[email] location-suggestion email FAILED:", {
-          email: validatedData.email,
-          location: validatedData.location,
-          error: err instanceof Error ? err.message : String(err),
-        });
-      });
-      
-      res.status(201).json({ success: true, suggestion });
-    } catch (error) {
-      if (error instanceof z.ZodError) {
-        const validationError = fromZodError(error);
-        res.status(400).json({ success: false, message: validationError.message });
-      } else {
-        res.status(500).json({ success: false, message: "An unexpected error occurred" });
-      }
-    }
-  });
-
-  app.get("/api/location-suggestions", async (req: Request, res: Response) => {
-    try {
-      const suggestions = await storage.getLocationSuggestions();
-      res.status(200).json({ success: true, suggestions });
-    } catch (error) {
-      res.status(500).json({ success: false, message: "Failed to retrieve location suggestions" });
-    }
-  });
-
-  // API routes for newsletter subscriptions
-  app.post("/api/newsletter", async (req: Request, res: Response) => {
-    try {
-      const validatedData = insertNewsletterSchema.parse(req.body);
-      
-      // Check if email is already subscribed
-      const isSubscribed = await storage.isEmailSubscribed(validatedData.email);
-      
-      if (isSubscribed) {
-        return res.status(400).json({ 
-          success: false, 
-          message: "This email is already subscribed to our newsletter" 
-        });
-      }
-      
-      const subscription = await storage.subscribeToNewsletter(validatedData);
-      res.status(201).json({ success: true, subscription });
-    } catch (error) {
-      if (error instanceof z.ZodError) {
-        const validationError = fromZodError(error);
-        res.status(400).json({ success: false, message: validationError.message });
-      } else if (error instanceof Error && error.message === "Email already subscribed") {
-        res.status(400).json({ success: false, message: error.message });
-      } else {
-        res.status(500).json({ success: false, message: "An unexpected error occurred" });
-      }
-    }
-  });
-
-  // API route for program info requests with email
-  app.post("/api/program-info-request", async (req: Request, res: Response) => {
-    try {
-      const validatedData = insertProgramInfoRequestSchema.parse(req.body);
-      
-      // Save the request first (never block the user on email)
-      const request = await storage.createProgramInfoRequest(validatedData);
-      
-      // Get PDF URL for this program
-      const pdfUrl = programPdfUrls[validatedData.programSlug] || "/pdfs/general.pdf";
-      
-      // Send email via SendGrid (non-blocking — uses sendEmailSafe with retry)
-      sendProgramInfoEmail(
-        validatedData.email,
-        validatedData.name,
-        validatedData.programName,
-        validatedData.programSlug,
-        pdfUrl
-      ).then(result => {
-        if (!result.success) {
-          console.error("[email] program-info email FAILED:", {
-            email: validatedData.email,
-            program: validatedData.programName,
-            error: result.error,
-          });
-        }
-      });
-
-      // Add the parent as a HubSpot contact (fire-and-forget, optional)
-      addHubSpotContact(validatedData.email, validatedData.name, {
-        last_program_inquired: validatedData.programName,
-      }).catch(err => {
-        console.error("Failed to add program info requester to HubSpot CRM:", err);
-      });
-      
-      res.status(201).json({ success: true, request });
-    } catch (error) {
-      console.error("Program info request error:", error);
-      if (error instanceof z.ZodError) {
-        const validationError = fromZodError(error);
-        res.status(400).json({ success: false, message: validationError.message });
-      } else {
-        // Email failures are now handled non-blockingly above, so this is for
-        // unexpected errors (validation already passed and record was saved).
-        res.status(500).json({ success: false, message: "An unexpected error occurred" });
-      }
-    }
-  });
-
-  // API route for contact inquiries (SendGrid notification + optional HubSpot CRM upsert)
-  app.post("/api/contact-inquiry", async (req: Request, res: Response) => {
-    try {
-      const validatedData = insertContactInquirySchema.parse(req.body);
-      
-      // Save to database
-      const inquiry = await storage.createContactInquiry(validatedData);
-      
-      // Add contact to HubSpot CRM (don't block)
-      addHubSpotContact(validatedData.email, validatedData.name).catch(err => {
-        console.error("Failed to add contact to HubSpot:", err);
-      });
-      
-      // Send email notification via SendGrid (don't block)
-      sendContactInquiryNotification(validatedData).catch(err => {
-        console.error("[email] contact-inquiry email FAILED:", {
-          email: validatedData.email,
-          error: err instanceof Error ? err.message : String(err),
-        });
-      });
-      
-      res.status(201).json({ success: true, inquiry });
-    } catch (error) {
-      console.error("Contact inquiry error:", error);
-      if (error instanceof z.ZodError) {
-        const validationError = fromZodError(error);
-        res.status(400).json({ success: false, message: validationError.message });
-      } else if (error instanceof Error) {
-        res.status(500).json({ success: false, message: error.message });
-      } else {
-        res.status(500).json({ success: false, message: "An unexpected error occurred" });
-      }
-    }
+  attachPublicFormRoutes(app, {
+    storage,
+    requireAdmin: requireAdmin as any,
+    mailers: {
+      sendLocationSuggestionNotification,
+      sendProgramInfoEmail: (to, name, programName, programSlug) => {
+        const pdfUrl = programPdfUrls[programSlug] || "/pdfs/general.pdf";
+        return sendProgramInfoEmail(to, name, programName, programSlug, pdfUrl);
+      },
+      sendContactInquiryNotification,
+      sendWaitlistConfirmationEmail,
+      addHubSpotContact,
+    },
   });
 
   // Blog API routes
@@ -1754,32 +1624,6 @@ ${urls
         message: "Failed to trigger Google Business Profile post", 
         error: errorMessage 
       });
-    }
-  });
-
-  // Registration waitlist routes
-  app.post("/api/registration-waitlist", async (req: Request, res: Response) => {
-    try {
-      const validatedData = insertRegistrationWaitlistSchema.parse(req.body);
-      const entry = await storage.createRegistrationWaitlistEntry(validatedData);
-
-      // Send confirmation email (non-blocking, now uses safe helper with retry)
-      sendWaitlistConfirmationEmail(validatedData).then((result) => {
-        if (result.success) {
-          console.log(`[email] waitlist confirmation sent to ${validatedData.email}`);
-        } else {
-          console.error(`[email] waitlist email FAILED to ${validatedData.email}: ${result.error}`);
-        }
-      });
-
-      res.status(201).json({ success: true, entry });
-    } catch (error) {
-      if (error instanceof z.ZodError) {
-        const validationError = fromZodError(error);
-        res.status(400).json({ success: false, message: validationError.message });
-      } else {
-        res.status(500).json({ success: false, message: "An unexpected error occurred" });
-      }
     }
   });
 

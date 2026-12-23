@@ -10,6 +10,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
+import { useFormProtection } from "@/hooks/useFormProtection";
+import FormProtectionFields from "@/components/common/FormProtectionFields";
 
 const requestInfoSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -29,6 +31,7 @@ interface RequestInfoModalProps {
 export default function RequestInfoModal({ isOpen, onClose, programSlug, programName }: RequestInfoModalProps) {
   const [submitted, setSubmitted] = useState(false);
   const { toast } = useToast();
+  const protection = useFormProtection(isOpen);
 
   const form = useForm<RequestInfoForm>({
     resolver: zodResolver(requestInfoSchema),
@@ -50,6 +53,7 @@ export default function RequestInfoModal({ isOpen, onClose, programSlug, program
     },
     onSuccess: () => {
       setSubmitted(true);
+      protection.resetProtection();
     },
     onError: (error: Error) => {
       toast({
@@ -61,7 +65,10 @@ export default function RequestInfoModal({ isOpen, onClose, programSlug, program
   });
 
   const onSubmit = (data: RequestInfoForm) => {
-    mutation.mutate(data);
+    mutation.mutate({
+      ...data,
+      ...protection.protectionPayload(),
+    } as RequestInfoForm);
   };
 
   const handleClose = () => {
@@ -156,6 +163,14 @@ export default function RequestInfoModal({ isOpen, onClose, programSlug, program
                   <p className="text-red-500 text-sm mt-1">{form.formState.errors.phone.message}</p>
                 )}
               </div>
+
+              <FormProtectionFields
+                honeypot={protection.honeypot}
+                onHoneypotChange={protection.setHoneypot}
+                siteKey={protection.siteKey}
+                containerRef={protection.containerRef}
+                fieldId="program-asa-hp"
+              />
 
               <Button
                 type="submit"
