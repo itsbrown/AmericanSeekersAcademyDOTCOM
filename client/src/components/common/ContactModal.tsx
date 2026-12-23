@@ -11,9 +11,14 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
+import { useFormProtection } from "@/hooks/useFormProtection";
+import FormProtectionFields from "@/components/common/FormProtectionFields";
+import { personNameError } from "@shared/formProtection";
 
 const contactSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters"),
+  name: z.string().min(2, "Name must be at least 2 characters").refine((value) => !personNameError(value), {
+    message: "Please enter your name using letters only.",
+  }),
   email: z.string().email("Please enter a valid email address"),
   phone: z.string().min(10, "Please enter a valid phone number"),
   message: z.string().min(10, "Message must be at least 10 characters"),
@@ -30,6 +35,7 @@ interface ContactModalProps {
 export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
   const [submitted, setSubmitted] = useState(false);
   const { toast } = useToast();
+  const protection = useFormProtection(isOpen);
 
   const form = useForm<ContactForm>({
     resolver: zodResolver(contactSchema),
@@ -49,6 +55,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
     },
     onSuccess: () => {
       setSubmitted(true);
+      protection.resetProtection();
     },
     onError: (error: Error) => {
       toast({
@@ -59,8 +66,20 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
     },
   });
 
-  const onSubmit = (data: ContactForm) => {
-    mutation.mutate(data);
+  const onSubmit = async (data: ContactForm) => {
+    const ready = await protection.ensureProtectionReady();
+    if (!ready.ok) {
+      toast({
+        title: "Error",
+        description: ready.message,
+        variant: "destructive",
+      });
+      return;
+    }
+    mutation.mutate({
+      ...data,
+      ...ready.payload,
+    } as ContactForm);
   };
 
   const handleClose = () => {
@@ -178,6 +197,14 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                   <p className="text-red-500 text-sm mt-1">{form.formState.errors.message.message}</p>
                 )}
               </div>
+
+              <FormProtectionFields
+                honeypot={protection.honeypot}
+                onHoneypotChange={protection.setHoneypot}
+                siteKey={protection.siteKey}
+                containerRef={protection.setContainerRef}
+                fieldId="contact-asa-hp"
+              />
 
               <Button
                 type="submit"

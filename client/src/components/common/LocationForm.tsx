@@ -5,9 +5,14 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useToast } from '@/hooks/use-toast';
 import { apiRequest } from '@/lib/queryClient';
 import { insertLocationSuggestionSchema } from '@shared/schema';
+import { personNameError } from '@shared/formProtection';
+import { useFormProtection } from '@/hooks/useFormProtection';
+import FormProtectionFields from '@/components/common/FormProtectionFields';
 
 const validationSchema = insertLocationSuggestionSchema.extend({
-  name: z.string().min(2, "Name must be at least 2 characters"),
+  name: z.string().min(2, "Name must be at least 2 characters").refine((value) => !personNameError(value), {
+    message: "Please enter your name using letters only.",
+  }),
   email: z.string().email("Please enter a valid email address"),
   location: z.string().min(3, "Location must be at least 3 characters"),
 });
@@ -17,6 +22,7 @@ type FormValues = z.infer<typeof validationSchema>;
 const LocationForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
+  const protection = useFormProtection();
   
   const {
     register,
@@ -36,7 +42,14 @@ const LocationForm = () => {
   const onSubmit = async (data: FormValues) => {
     try {
       setIsSubmitting(true);
-      const response = await apiRequest('POST', '/api/location-suggestions', data);
+      const ready = await protection.ensureProtectionReady();
+      if (!ready.ok) {
+        throw new Error(ready.message);
+      }
+      const response = await apiRequest('POST', '/api/location-suggestions', {
+        ...data,
+        ...ready.payload,
+      });
       
       if (response.ok) {
         toast({
@@ -44,6 +57,7 @@ const LocationForm = () => {
           description: "Thank you for your location suggestion. We'll review it and get back to you soon.",
         });
         reset();
+        protection.resetProtection();
       } else {
         const errorData = await response.json();
         throw new Error(errorData.message || 'Failed to submit suggestion');
@@ -128,6 +142,14 @@ const LocationForm = () => {
           <p className="text-red-500 text-xs mt-1">{errors.comments.message}</p>
         )}
       </div>
+
+      <FormProtectionFields
+        honeypot={protection.honeypot}
+        onHoneypotChange={protection.setHoneypot}
+        siteKey={protection.siteKey}
+        containerRef={protection.setContainerRef}
+        fieldId="location-asa-hp"
+      />
       
       <p className="text-xs text-neutral-500 mb-3">
         By submitting, you agree to our{' '}

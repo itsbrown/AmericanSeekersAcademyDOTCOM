@@ -2,11 +2,14 @@ import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { apiRequest } from '@/lib/queryClient';
 import { Send, Mail } from 'lucide-react';
+import { useFormProtection } from '@/hooks/useFormProtection';
+import FormProtectionFields from '@/components/common/FormProtectionFields';
 
 const CTA = () => {
   const [email, setEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
+  const protection = useFormProtection();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -22,7 +25,14 @@ const CTA = () => {
     
     try {
       setIsSubmitting(true);
-      const response = await apiRequest('POST', '/api/newsletter', { email });
+      const ready = await protection.ensureProtectionReady();
+      if (!ready.ok) {
+        throw new Error(ready.message);
+      }
+      const response = await apiRequest('POST', '/api/newsletter', {
+        email,
+        ...ready.payload,
+      });
       
       if (response.ok) {
         toast({
@@ -30,6 +40,7 @@ const CTA = () => {
           description: "Thank you for subscribing to our newsletter!",
         });
         setEmail('');
+        protection.resetProtection();
       } else {
         const data = await response.json();
         throw new Error(data.message || 'Failed to subscribe');
@@ -60,35 +71,44 @@ const CTA = () => {
           </p>
           <div className="sm:flex sm:justify-center">
             <div className="sm:flex-1 sm:max-w-lg">
-              <form className="sm:flex gap-0" onSubmit={handleSubmit}>
-                <div className="flex-1">
-                  <label htmlFor="cta-email" className="sr-only">Email address</label>
-                  <input 
-                    id="cta-email"
-                    type="email" 
-                    placeholder="Your email address" 
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full py-4 px-5 rounded-l-lg sm:rounded-r-none rounded-r-lg text-foreground bg-white focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-primary transition-shadow duration-200"
+              <form className="sm:flex sm:flex-col gap-0" onSubmit={handleSubmit}>
+                <div className="sm:flex gap-0">
+                  <div className="flex-1">
+                    <label htmlFor="cta-email" className="sr-only">Email address</label>
+                    <input 
+                      id="cta-email"
+                      type="email" 
+                      placeholder="Your email address" 
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="w-full py-4 px-5 rounded-l-lg sm:rounded-r-none rounded-r-lg text-foreground bg-white focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-primary transition-shadow duration-200"
+                      disabled={isSubmitting}
+                      data-testid="cta-email-input"
+                    />
+                  </div>
+                  <button 
+                    type="submit" 
+                    className="mt-3 sm:mt-0 w-full sm:w-auto py-4 px-8 btn-accent rounded-r-lg sm:rounded-l-none rounded-l-lg disabled:opacity-70 flex items-center justify-center gap-2"
                     disabled={isSubmitting}
-                    data-testid="cta-email-input"
-                  />
+                    data-testid="cta-submit-btn"
+                  >
+                    {isSubmitting ? (
+                      'Subscribing...'
+                    ) : (
+                      <>
+                        Subscribe
+                        <Send className="h-4 w-4" />
+                      </>
+                    )}
+                  </button>
                 </div>
-                <button 
-                  type="submit" 
-                  className="mt-3 sm:mt-0 w-full sm:w-auto py-4 px-8 btn-accent rounded-r-lg sm:rounded-l-none rounded-l-lg disabled:opacity-70 flex items-center justify-center gap-2"
-                  disabled={isSubmitting}
-                  data-testid="cta-submit-btn"
-                >
-                  {isSubmitting ? (
-                    'Subscribing...'
-                  ) : (
-                    <>
-                      Subscribe
-                      <Send className="h-4 w-4" />
-                    </>
-                  )}
-                </button>
+                <FormProtectionFields
+                  honeypot={protection.honeypot}
+                  onHoneypotChange={protection.setHoneypot}
+                  siteKey={protection.siteKey}
+                  containerRef={protection.setContainerRef}
+                  fieldId="newsletter-asa-hp"
+                />
               </form>
             </div>
           </div>

@@ -4,6 +4,8 @@ import { setupVite, serveStatic, log } from "./vite";
 import path from "path";
 
 const app = express();
+// One proxy hop so per-IP form limits see the visitor address.
+app.set("trust proxy", 1);
 app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
 app.use((req, res, next) => {
   // Agent check-in enforces its own 4 KB JSON limit on the route.

@@ -232,6 +232,10 @@ The public `POST /api/analytics/pageview` endpoint (used by `AnalyticsTracker.ts
 
 This provides basic protection against bots and abuse without affecting normal visitors.
 
+### Public form spam protection
+
+The five public POST forms share honeypot `asa_hp`, a 3-second minimum fill time, optional Cloudflare Turnstile, per-IP rate limits, and server-side validation. `GET /api/location-suggestions` now requires admin. Details and env vars are in `docs/form-spam-protection.md`. Turnstile keys belong in Replit secrets as `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`. No migration is required.
+
 ### WebMCP agent check-in POC
 
 A DEV-only, feature-flagged WebMCP tool can register `asa_agent_check_in` when `AGENT_CHECKIN_ENABLED=true`. The client mounts `AgentCheckIn` with no visible UI. Details, privacy guardrails, and Chrome flag testing notes are in `docs/webmcp-agent-checkin.md`. Default is off. Do not enable this in production as part of the POC.
