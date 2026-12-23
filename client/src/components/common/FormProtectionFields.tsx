@@ -1,10 +1,8 @@
-import type { RefObject } from "react";
-
 type FormProtectionFieldsProps = {
   honeypot: string;
   onHoneypotChange: (value: string) => void;
   siteKey: string | null;
-  containerRef: RefObject<HTMLDivElement>;
+  containerRef: (node: HTMLDivElement | null) => void;
   fieldId: string;
 };
 

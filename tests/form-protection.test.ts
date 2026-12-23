@@ -265,6 +265,18 @@ describe("public form protection", () => {
     });
   });
 
+  it("rejects a bare domain in the name", async () => {
+    await withServer({}, async (baseUrl, storage) => {
+      const response = await postJson(baseUrl, "/api/location-suggestions", {
+        ...realLocation,
+        name: "spam.com",
+        formStartedAt: startedAt(),
+      });
+      assert.equal(response.status, 400);
+      assert.equal(storage.locations.length, 0);
+    });
+  });
+
   it("rejects a comment that is only 10 digits", async () => {
     await withServer({}, async (baseUrl, storage) => {
       const response = await postJson(baseUrl, "/api/location-suggestions", {
@@ -301,7 +313,7 @@ describe("public form protection", () => {
 
   it("still accepts Churchville, Lynn, Strzelecki, and Nguyễn Văn An", async () => {
     await withServer({ limiter: new FormRateLimiter(20, 60 * 60 * 1000) }, async (baseUrl, storage) => {
-      const names = ["Lynn", "Strzelecki", "Nguyễn Văn An"];
+      const names = ["Lynn", "Strzelecki", "Nguyễn Văn An", "Nguyễn Văn An".normalize("NFD"), "王伟", "محمد", "김민준"];
       for (const name of names) {
         const response = await postJson(baseUrl, "/api/location-suggestions", {
           ...realLocation,
@@ -362,9 +374,21 @@ describe("public form protection", () => {
 
 describe("shared form validators", () => {
   it("lets real names and towns through the shared checks", () => {
-    for (const name of ["Lynn", "Strzelecki", "Nguyễn Văn An", "Alex Parent"]) {
-      assert.equal(personNameError(name), null);
+    for (const name of [
+      "Lynn",
+      "Strzelecki",
+      "Nguyễn Văn An",
+      "Nguyễn Văn An".normalize("NFD"),
+      "Alex Parent",
+      "王伟",
+      "محمد",
+      "김민준",
+      "J. R. Smith",
+      "St. Louis",
+    ]) {
+      assert.equal(personNameError(name), null, `expected ${name} to pass`);
     }
+    assert.equal(personNameError("spam.com") !== null, true);
     const decision = guardFormSubmission({
       kind: "location",
       body: {

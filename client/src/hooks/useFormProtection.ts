@@ -5,6 +5,12 @@ type FormProtectionConfig = {
   turnstileSiteKey: string | null;
 };
 
+export type ProtectionPayload = {
+  asa_hp: string;
+  formStartedAt: number;
+  turnstileToken?: string;
+};
+
 declare global {
   interface Window {
     turnstile?: {
@@ -48,22 +54,44 @@ function loadTurnstileScript(): Promise<void> {
   return turnstileScriptPromise;
 }
 
+const TURNSTILE_WAIT_MS = 15000;
+const TURNSTILE_MISSING_MESSAGE = "Please complete the verification and try again.";
+
 export function useFormProtection(active = true) {
   const startedAtRef = useRef(Date.now());
   const widgetIdRef = useRef<string | null>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const tokenRef = useRef("");
+  const waitersRef = useRef<Array<(token: string) => void>>([]);
   const [honeypot, setHoneypot] = useState("");
   const [token, setToken] = useState("");
   const [siteKey, setSiteKey] = useState<string | null>(null);
+  const [turnstileEnabled, setTurnstileEnabled] = useState(false);
+  const [containerNode, setContainerNode] = useState<HTMLDivElement | null>(null);
+  const [widgetError, setWidgetError] = useState("");
+
+  const setTokenValue = useCallback((nextToken: string) => {
+    tokenRef.current = nextToken;
+    setToken(nextToken);
+    if (nextToken) {
+      const waiters = waitersRef.current;
+      waitersRef.current = [];
+      waiters.forEach((resolve) => resolve(nextToken));
+    }
+  }, []);
+
+  const setContainerRef = useCallback((node: HTMLDivElement | null) => {
+    setContainerNode(node);
+  }, []);
 
   const resetProtection = useCallback(() => {
     startedAtRef.current = Date.now();
     setHoneypot("");
-    setToken("");
+    setTokenValue("");
+    setWidgetError("");
     if (widgetIdRef.current && window.turnstile) {
       window.turnstile.reset(widgetIdRef.current);
     }
-  }, []);
+  }, [setTokenValue]);
 
   useEffect(() => {
     if (!active) return;
@@ -75,8 +103,13 @@ export function useFormProtection(active = true) {
     fetch("/api/form-protection")
       .then((res) => res.json())
       .then((data: FormProtectionConfig) => {
-        if (!cancelled && data?.turnstileEnabled && data.turnstileSiteKey) {
+        if (cancelled) return;
+        if (data?.turnstileEnabled && data.turnstileSiteKey) {
+          setTurnstileEnabled(true);
           setSiteKey(data.turnstileSiteKey);
+        } else {
+          setTurnstileEnabled(false);
+          setSiteKey(null);
         }
       })
       .catch(() => {
@@ -88,26 +121,33 @@ export function useFormProtection(active = true) {
   }, []);
 
   useEffect(() => {
-    if (!active || !siteKey || !containerRef.current) return;
+    if (!active || !siteKey || !containerNode) return;
     let cancelled = false;
 
     loadTurnstileScript()
       .then(() => {
-        if (cancelled || !containerRef.current || !window.turnstile) return;
+        if (cancelled || !containerNode || !window.turnstile) return;
         if (widgetIdRef.current) {
           window.turnstile.remove(widgetIdRef.current);
           widgetIdRef.current = null;
         }
-        widgetIdRef.current = window.turnstile.render(containerRef.current, {
+        widgetIdRef.current = window.turnstile.render(containerNode, {
           sitekey: siteKey,
           theme: "light",
-          callback: (nextToken: string) => setToken(nextToken),
-          "expired-callback": () => setToken(""),
-          "error-callback": () => setToken(""),
+          callback: (nextToken: string) => {
+            setWidgetError("");
+            setTokenValue(nextToken);
+          },
+          "expired-callback": () => setTokenValue(""),
+          "error-callback": () => {
+            setTokenValue("");
+            setWidgetError(TURNSTILE_MISSING_MESSAGE);
+          },
         });
       })
       .catch(() => {
-        setToken("");
+        setTokenValue("");
+        setWidgetError(TURNSTILE_MISSING_MESSAGE);
       });
 
     return () => {
@@ -117,9 +157,9 @@ export function useFormProtection(active = true) {
         widgetIdRef.current = null;
       }
     };
-  }, [active, siteKey]);
+  }, [active, siteKey, containerNode, setTokenValue]);
 
-  const protectionPayload = useCallback(() => {
+  const protectionPayload = useCallback((): ProtectionPayload => {
     return {
       asa_hp: honeypot,
       formStartedAt: startedAtRef.current,
@@ -127,13 +167,49 @@ export function useFormProtection(active = true) {
     };
   }, [honeypot, token]);
 
+  const ensureProtectionReady = useCallback(async (): Promise<
+    { ok: true; payload: ProtectionPayload } | { ok: false; message: string }
+  > => {
+    const basePayload: ProtectionPayload = {
+      asa_hp: honeypot,
+      formStartedAt: startedAtRef.current,
+    };
+
+    if (!turnstileEnabled) {
+      return { ok: true, payload: basePayload };
+    }
+
+    if (tokenRef.current) {
+      return { ok: true, payload: { ...basePayload, turnstileToken: tokenRef.current } };
+    }
+
+    const waited = await new Promise<string>((resolve) => {
+      const timer = window.setTimeout(() => {
+        waitersRef.current = waitersRef.current.filter((waiter) => waiter !== onToken);
+        resolve("");
+      }, TURNSTILE_WAIT_MS);
+      function onToken(nextToken: string) {
+        window.clearTimeout(timer);
+        resolve(nextToken);
+      }
+      waitersRef.current.push(onToken);
+    });
+
+    if (!waited) {
+      return { ok: false, message: widgetError || TURNSTILE_MISSING_MESSAGE };
+    }
+    return { ok: true, payload: { ...basePayload, turnstileToken: waited } };
+  }, [honeypot, turnstileEnabled, widgetError]);
+
   return {
     honeypot,
     setHoneypot,
     siteKey,
     token,
-    containerRef,
+    turnstileEnabled,
+    setContainerRef,
     protectionPayload,
+    ensureProtectionReady,
     resetProtection,
   };
 }

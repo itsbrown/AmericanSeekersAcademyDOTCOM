@@ -12,9 +12,12 @@ import { CheckCircle2 } from "lucide-react";
 import { programInterestOptions } from "@/lib/constants";
 import { useFormProtection } from "@/hooks/useFormProtection";
 import FormProtectionFields from "@/components/common/FormProtectionFields";
+import { personNameError } from "@shared/formProtection";
 
 const waitlistSchema = z.object({
-  name: z.string().min(2, "Please enter your name"),
+  name: z.string().min(2, "Please enter your name").refine((value) => !personNameError(value), {
+    message: "Please enter your name using letters only.",
+  }),
   email: z.string().email("Please enter a valid email"),
   phone: z.string().optional(),
   programInterest: z.string().optional(),
@@ -46,9 +49,14 @@ export default function WaitlistForm({ defaultLocation, compact = false }: Waitl
 
   const onSubmit = async (data: WaitlistFormData) => {
     try {
+      const ready = await protection.ensureProtectionReady();
+      if (!ready.ok) {
+        toast({ title: ready.message, variant: "destructive" });
+        return;
+      }
       await apiRequest("POST", "/api/registration-waitlist", {
         ...data,
-        ...protection.protectionPayload(),
+        ...ready.payload,
       });
       setSubmitted(true);
       protection.resetProtection();
@@ -173,7 +181,7 @@ export default function WaitlistForm({ defaultLocation, compact = false }: Waitl
           honeypot={protection.honeypot}
           onHoneypotChange={protection.setHoneypot}
           siteKey={protection.siteKey}
-          containerRef={protection.containerRef}
+          containerRef={protection.setContainerRef}
           fieldId="waitlist-asa-hp"
         />
 

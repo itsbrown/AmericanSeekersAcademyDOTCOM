@@ -5,11 +5,14 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useToast } from '@/hooks/use-toast';
 import { apiRequest } from '@/lib/queryClient';
 import { insertLocationSuggestionSchema } from '@shared/schema';
+import { personNameError } from '@shared/formProtection';
 import { useFormProtection } from '@/hooks/useFormProtection';
 import FormProtectionFields from '@/components/common/FormProtectionFields';
 
 const validationSchema = insertLocationSuggestionSchema.extend({
-  name: z.string().min(2, "Name must be at least 2 characters"),
+  name: z.string().min(2, "Name must be at least 2 characters").refine((value) => !personNameError(value), {
+    message: "Please enter your name using letters only.",
+  }),
   email: z.string().email("Please enter a valid email address"),
   location: z.string().min(3, "Location must be at least 3 characters"),
 });
@@ -39,9 +42,13 @@ const LocationForm = () => {
   const onSubmit = async (data: FormValues) => {
     try {
       setIsSubmitting(true);
+      const ready = await protection.ensureProtectionReady();
+      if (!ready.ok) {
+        throw new Error(ready.message);
+      }
       const response = await apiRequest('POST', '/api/location-suggestions', {
         ...data,
-        ...protection.protectionPayload(),
+        ...ready.payload,
       });
       
       if (response.ok) {
@@ -140,7 +147,7 @@ const LocationForm = () => {
         honeypot={protection.honeypot}
         onHoneypotChange={protection.setHoneypot}
         siteKey={protection.siteKey}
-        containerRef={protection.containerRef}
+        containerRef={protection.setContainerRef}
         fieldId="location-asa-hp"
       />
       

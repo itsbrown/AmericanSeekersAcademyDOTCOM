@@ -66,32 +66,37 @@ export type GuardDecision =
   | { action: "allow"; kind: "newsletter"; data: NewsletterPayload };
 
 const URL_PATTERN = /(?:https?:\/\/|www\.|:\/\/)/i;
+const BARE_DOMAIN_PATTERN = /(?:^|[^A-Za-z0-9-])(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}(?=$|[^A-Za-z0-9-])/i;
 const NAME_PUNCTUATION = " .'\u2019-";
-
-function isCasedLetter(char: string): boolean {
-  return char.toLowerCase() !== char.toUpperCase();
-}
-
-function isCombiningMark(char: string): boolean {
-  const code = char.charCodeAt(0);
-  return code >= 0x0300 && code <= 0x036f;
-}
+const UNICODE_LETTER = /\p{L}/u;
+const UNICODE_MARK = /\p{M}/u;
 
 function isAllowedName(value: string): boolean {
   const chars = Array.from(value);
   if (chars.length === 0) return false;
   let hasLetter = false;
-  for (let index = 0; index < chars.length; index += 1) {
-    const char = chars[index];
-    if (isCasedLetter(char)) {
+  let previousWasLetterOrMark = false;
+  for (const char of chars) {
+    if (UNICODE_LETTER.test(char)) {
       hasLetter = true;
+      previousWasLetterOrMark = true;
       continue;
     }
-    if (isCombiningMark(char) && index > 0) continue;
-    if (index > 0 && NAME_PUNCTUATION.includes(char)) continue;
+    if (UNICODE_MARK.test(char)) {
+      if (!previousWasLetterOrMark) return false;
+      continue;
+    }
+    if (NAME_PUNCTUATION.includes(char)) {
+      previousWasLetterOrMark = false;
+      continue;
+    }
     return false;
   }
   return hasLetter;
+}
+
+export function nameContainsBareDomain(value: string): boolean {
+  return BARE_DOMAIN_PATTERN.test(value);
 }
 
 export function isHoneypotFilled(value: unknown): boolean {
@@ -130,7 +135,7 @@ export function personNameError(name: unknown): string | null {
   const trimmed = asTrimmedString(name);
   if (trimmed == null) return "Please enter your name.";
   if (trimmed.length < NAME_MIN || trimmed.length > NAME_MAX) return "Please enter your name.";
-  if (/\d/.test(trimmed) || URL_PATTERN.test(trimmed) || trimmed.includes("@")) {
+  if (/\d/.test(trimmed) || URL_PATTERN.test(trimmed) || trimmed.includes("@") || nameContainsBareDomain(trimmed)) {
     return "Please enter your name using letters only.";
   }
   if (!isAllowedName(trimmed)) {

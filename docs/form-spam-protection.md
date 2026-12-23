@@ -18,16 +18,18 @@ Public website forms now share one server-side guard. Existing stored rows are l
 
 1. Honeypot field `asa_hp`. A filled value returns HTTP 200 and is not saved or emailed.
 2. Minimum fill time of 3 seconds, sent as `formStartedAt`. A missing or too-fast timestamp returns HTTP 200 and is not saved or emailed.
-3. Cloudflare Turnstile in managed mode, verified on the server at siteverify. Once both keys are set, a missing or failed token is rejected.
+3. Cloudflare Turnstile in managed mode, verified on the server at siteverify. Once both keys are set, a missing or failed token is rejected. When Turnstile is enabled, each public form waits for a widget token before it posts. If the token cannot be obtained, the form shows a verification message and does not submit. The widget container mounts with the form, including after a contact or program modal opens.
 4. Per-IP limit of 5 posts per hour per form. The 6th post returns HTTP 429 with `Retry-After`. `trust proxy` is set to 1 so the visitor address is used.
 5. Server-side validation after trim:
-   - Name: 2 to 80 characters, letters plus spaces, apostrophes, hyphens, and periods. Digits and URLs are rejected. Unicode names such as Nguyễn Văn An pass.
+   - Name: 2 to 80 characters. Any Unicode letter is accepted, including uncased scripts such as 王伟, محمد, and 김민준, plus combining marks after a letter. Spaces, apostrophes, hyphens, and periods are allowed, so J. R. Smith and St. Louis pass. Digits, URLs, and bare domains such as spam.com are rejected. Nguyễn Văn An passes in composed or decomposed form.
    - Email: valid format, at most 254 characters.
    - Location fields: at most 120 characters. Real towns such as Churchville, Lynn, and Strzelecki pass. There is no gibberish heuristic.
    - Comments and messages: at most 2000 characters. A comment that is only 10 digits is rejected.
 6. Notification email HTML escapes submitted values.
 
-When Turnstile keys are not set, honeypot, fill time, validation, and rate limits still apply. Do not invent keys.
+Every client caller of the five public POST endpoints sends `asa_hp`, `formStartedAt`, and the Turnstile token when one is present: LocationForm, ContactModal, WaitlistForm, RequestInfoModal, and the homepage newsletter form. There is no second waitlist or newsletter form.
+
+When Turnstile keys are not set, honeypot, fill time, validation, and rate limits still apply. Do not invent keys. The client submits without waiting for a token in that case.
 
 ## Environment variables
 

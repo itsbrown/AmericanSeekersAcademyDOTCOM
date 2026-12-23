@@ -25,9 +25,13 @@ const CTA = () => {
     
     try {
       setIsSubmitting(true);
+      const ready = await protection.ensureProtectionReady();
+      if (!ready.ok) {
+        throw new Error(ready.message);
+      }
       const response = await apiRequest('POST', '/api/newsletter', {
         email,
-        ...protection.protectionPayload(),
+        ...ready.payload,
       });
       
       if (response.ok) {
@@ -102,7 +106,7 @@ const CTA = () => {
                   honeypot={protection.honeypot}
                   onHoneypotChange={protection.setHoneypot}
                   siteKey={protection.siteKey}
-                  containerRef={protection.containerRef}
+                  containerRef={protection.setContainerRef}
                   fieldId="newsletter-asa-hp"
                 />
               </form>
